@@ -934,7 +934,7 @@ A model with a general kernel, not necessarily equal to the scalar product, is c
 \end{defbox}
 
 \subsubsection*{9.2.1 Feature maps}
-Instead of changing the similarity measure, we can modify the data to create new, useful features. Transformations that make the examples of Figure 17 linearly separable: $\Phi(x_1,x_2)=x_1x_2$, and $\Phi(x_1,x_2)=(x_1^2,x_2^2)$. Polynomial regression is the same idea: from $x$ we built $\Phi(x)=(1,x,x^2,\dots,x^p)$.
+Instead of changing the similarity measure, we can modify the data to create new, useful features. Transformations that make the examples of the Figure belove linearly separable: $\Phi(x_1,x_2)=x_1x_2$, and $\Phi(x_1,x_2)=(x_1^2,x_2^2)$. Polynomial regression is the same idea: from $x$ we built $\Phi(x)=(1,x,x^2,\dots,x^p)$.
 
 \begin{defbox}{def:9.4}{Def}{Feature map}
 A function $\Phi(x):\mathbb R^d\to\mathbb R^p$ mapping the original features to new ones. Linear regression is then performed on the new features, $\hat y_\mu=w^\top\Phi(X_\mu)$, and the loss is written with the kernel
@@ -943,12 +943,16 @@ $$\mathcal L(\alpha)=\sum_{\mu=1}^n l\Big(y_\mu,\sum_{\nu=1}^n\alpha_\nu K(X_\nu
 \end{defbox}
 Two questions follow: can we always find a feature map that helps learn a desired function, and can we find a feature map for any kernel?
 
+\begin{center}
+    \includegraphics[width=0.9\linewidth]{separable.png}
+\end{center}
+
 \subsubsection*{9.2.2 Feature map expressivity}
 Supervised regression in $d=1$, with labels $y_\mu=f(x_\mu)$. If $f$ is ``reasonable'' it has a Taylor expansion $f(x)=\sum_{a=0}^\infty\alpha_ax^a$, so the ``infinite-dimensional'' feature map $\Phi(x)=(1,x,x^2,\dots,x^k,\dots)$ expresses the true label function.
 
 \begin{defbox}{res:9.5}{Result}{Infinite feature map, finite kernel ($d=1$)}
 Assuming the data normalized so that $|X_\mu X_\nu|<1$, the geometric series gives
-$$K(X_\mu,X_\nu)=\sum_{p=0}^\infty X_\mu^pX_\nu^p=\frac{1}{1-X_\mu X_\nu}$$
+$$K(X_\mu,X_\nu)=\sum_{p=0}^\infty X_\mu^pX_\nu^p=\frac{1}{1-X_\mu^T X_\nu}$$
 \end{defbox}
 The implicit infinite-dimensional representation of the data reduces to an easily computable kernel of two variables.
 
