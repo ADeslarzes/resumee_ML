@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.10)  17 DEC 2026 08:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.10)  17 DEC 2026 09:17
 entering extended mode
  %&-line parsing enabled.
 **main.tex
@@ -126,6 +126,10 @@ LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
 ))
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/mathrsfs.sty
+Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
+\symrsfs=\mathgroup6
+)
 (/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty
 Package: multicol 2021/10/28 v1.9b multicolumn formatting (FMi)
 \c@tracingmulticols=\count274
@@ -704,23 +708,140 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks40
 \@floatcapt=\box125
 )
-No file main.aux.
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2021-06-07 v7.00m Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+\@linkdim=\dimen289
+\Hy@linkcounter=\count329
+\Hy@pagecounter=\count330
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2021-06-07 v7.00m Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref-langpatches.def
+File: hyperref-langpatches.def 2021-06-07 v7.00m Hyperref: patches for babel la
+nguages
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)
+\Hy@SavedSpaceFactor=\count331
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2021-06-07 v7.00m Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4073.
+Package hyperref Info: Hyper figures OFF on input line 4192.
+Package hyperref Info: Link nesting OFF on input line 4197.
+Package hyperref Info: Hyper index ON on input line 4200.
+Package hyperref Info: Plain pages OFF on input line 4207.
+Package hyperref Info: Backreferencing OFF on input line 4212.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4445.
+\c@Hy@tempcnt=\count332
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4804.
+\XeTeXLinkMargin=\dimen290
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count333
+\Field@Width=\dimen291
+\Fld@charsize=\dimen292
+Package hyperref Info: Hyper figures OFF on input line 6076.
+Package hyperref Info: Link nesting OFF on input line 6081.
+Package hyperref Info: Hyper index ON on input line 6084.
+Package hyperref Info: backreferencing OFF on input line 6091.
+Package hyperref Info: Link coloring ON on input line 6094.
+Package hyperref Info: Link coloring with OCG OFF on input line 6101.
+Package hyperref Info: PDF/A mode OFF on input line 6106.
+LaTeX Info: Redefining \ref on input line 6146.
+LaTeX Info: Redefining \pageref on input line 6150.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count334
+\c@Item=\count335
+\c@Hfootnote=\count336
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2021-06-07 v7.00m Hyperref driver for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count337
+\c@bookmark@seq@number=\count338
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2019/12/05 v1.9 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+86.
+)
+\Hy@SectionHShift=\skip55
+)
+\c@defn=\count339
+
+(./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
-LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
 *geometry* verbose mode - [ preamble ] result:
@@ -757,16 +878,16 @@ LaTeX Font Info:    ... okay on input line 36.
 
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count329
-\scratchdimen=\dimen289
+\scratchcounter=\count340
+\scratchdimen=\dimen293
 \scratchbox=\box126
-\nofMPsegments=\count330
-\nofMParguments=\count331
+\nofMPsegments=\count341
+\nofMParguments=\count342
 \everyMPshowfont=\toks41
-\MPscratchCnt=\count332
-\MPscratchDim=\dimen290
-\MPnumerator=\count333
-\makeMPintoPDFobject=\count334
+\MPscratchCnt=\count343
+\MPscratchDim=\dimen294
+\MPnumerator=\count344
+\makeMPintoPDFobject=\count345
 \everyMPtoPDFconversion=\toks42
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -777,7 +898,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-\c@lstlisting=\count335
+\c@lstlisting=\count346
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
 Package: inputenc 2021/02/14 v1.3d Input encoding file
@@ -786,300 +907,658 @@ Package: inputenc 2021/02/14 v1.3d Input encoding file
 )
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 47.
+Package hyperref Info: Link coloring ON on input line 49.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count347
+)
+LaTeX Info: Redefining \ref on input line 49.
+LaTeX Info: Redefining \pageref on input line 49.
+LaTeX Info: Redefining \nameref on input line 49.
+
+(./main.out) (./main.out)
+\@outlinefile=\write4
+\openout4 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 47.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 60.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 60
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/jknapltx/ursfs.fd
+File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 ) [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-<validation.png, id=58, 410.53375pt x 269.005pt>
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}pdfTeX warning (ext4): desti
+nation with the same identifier (name{defn.1}) has been already used, duplicate
+ ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.173   \item $
+               p+1<n$: typically none (more equations than unknowns); $X^\to...
+pdfTeX warning (ext4): destination with the same identifier (name{defn.2}) has 
+been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.173   \item $
+               p+1<n$: typically none (more equations than unknowns); $X^\to...
+pdfTeX warning (ext4): destination with the same identifier (name{defn.3}) has 
+been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.173   \item $
+               p+1<n$: typically none (more equations than unknowns); $X^\to...
+pdfTeX warning (ext4): destination with the same identifier (name{defn.4}) has 
+been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.173   \item $
+               p+1<n$: typically none (more equations than unknowns); $X^\to...
+]
+<validation.png, id=75, 410.53375pt x 269.005pt>
 File: validation.png Graphic file (type png)
 <use validation.png>
-Package pdftex.def Info: validation.png  used on input line 197.
+Package pdftex.def Info: validation.png  used on input line 210.
 (pdftex.def)             Requested size: 149.77455pt x 98.1388pt.
 
-! Undefined control sequence.
-<recently read> \mathscr 
-                         
-l.216 ...ce roll). $X$ over the alphabet $\mathscr
-                                                   A_x=\{a_1,a_2,\dots\}$ is...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 
-! Undefined control sequence.
-<recently read> \mathscr 
-                         
-l.221 ...value on an uncountable support $\mathscr
-                                                   A_x$, e.g.\ $\mathbb R$ o...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 211.
+See the caption package documentation for explanation.
 
-! Undefined control sequence.
-l.222 ...x+dx),\quad p(x)\ge0,\quad \int_{\mathscr
-                                                   A}p(x)dx=1$$
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[2 <./validation.png>]
-Underfull \hbox (badness 5203) in paragraph at lines 311--312
+pdfTeX warning (ext4): destination with the same identifier (name{defn.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.228 ...}{def:3.1}{Def}{Discrete random variable}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.233 ...def:3.2}{Def}{Continuous random variable}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.238 ...}{Def}{Joint probability \& independence}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.248 ...fbox}{def:3.4}{Def}{Marginal probability}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.5}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.253 ...x}{def:3.5}{Def}{Conditional probability}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.260 ...{Result}{Bayes' theorem (rule / formula)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.269 ...box}{def:3.7}{Def}{Statistical inference}
+                                                   [2 <./validation.png>]pdfTeX
+ warning (ext4): destination with the same identifier (name{defn.9}) has been a
+lready used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.304 ...3.9}{Def}{Generative model of the labels}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.10}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.317 ...s:3.10}{Result}{MLE of linear regression}
+                                                  
+Underfull \hbox (badness 5203) in paragraph at lines 324--325
 []\OT1/cmr/m/n/9 With Bayes' the-o-rem the pos-te-rior reads $\OML/cmm/m/it/9 P
 \OT1/cmr/m/n/9 (\OML/cmm/m/it/9 w\OMS/cmsy/m/n/9 j\OML/cmm/m/it/9 X; y\OT1/cmr/
 m/n/9 ) =
  []
 
-[3]
-<L1_norm.png, id=70, 724.7075pt x 345.29pt>
+pdfTeX warning (ext4): destination with the same identifier (name{defn.11}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.328 ...sult}{MAP estimator of linear regression}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.12}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.352 ...3.12}{Result}{MAP as a loss minimization}
+                                                   [3pdfTeX warning (ext4): des
+tination with the same identifier (name{defn.8}) has been already used, duplica
+te ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.375 \end{defbox}
+                  ]
+<L1_norm.png, id=109, 724.7075pt x 345.29pt>
 File: L1_norm.png Graphic file (type png)
 <use L1_norm.png>
-Package pdftex.def Info: L1_norm.png  used on input line 377.
+Package pdftex.def Info: L1_norm.png  used on input line 390.
 (pdftex.def)             Requested size: 183.7182pt x 87.52881pt.
- [4 <./L1_norm.png>]
-<4.png, id=75, 1079.03125pt x 684.5575pt>
+
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 391.
+See the caption package documentation for explanation.
+
+pdfTeX warning (ext4): destination with the same identifier (name{defn.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.410 ...n{defbox}{def:4.1}{Def}{Gradient descent}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.424 ...Learning rate as the width of a parabola}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.434 ...esult}{Implicit bias of gradient descent}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.447 ...efbox}{def:4.4}{Def}{Subgradient descent}
+                                                   [4 <./L1_norm.png>]pdfTeX wa
+rning (ext4): destination with the same identifier (name{defn.5}) has been alre
+ady used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.455 ...}{Def}{Stochastic gradient descent (SGD)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.461 \begin{defbox}{def:4.6}{Def}{Momentum}
+                                            pdfTeX warning (ext4): destination 
+with the same identifier (name{defn.7}) has been already used, duplicate ignore
+d
+<to be read again> 
+                   \relax 
+l.470 ...7}{Def}{Adaptive learning rate (RMSProp)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.8}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.480 \begin{defbox}{def:4.8}{Def}{ADAM}
+                                        pdfTeX warning (ext4): destination with
+ the same identifier (name{defn.9}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.491 ...4.9}{Def}{AdamW (decoupled weight decay)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.505 ...box}{def:5.1}{Def}{Separating hyperplane}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.513 ...{defbox}{def:5.2}{Def}{Linear classifier}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.518 ...losses (as functions of the margin $yz$)}
+                                                  
+<4.png, id=123, 1079.03125pt x 684.5575pt>
 File: 4.png Graphic file (type png)
 <use 4.png>
-Package pdftex.def Info: 4.png  used on input line 514.
+Package pdftex.def Info: 4.png  used on input line 527.
 (pdftex.def)             Requested size: 236.20856pt x 149.85103pt.
- [5 <./4.png>] [6] [7]
-! Undefined control sequence.
-l.674 $$\mathscr
-                 H(S)=-\frac{1}{\sqrt N}\sum_{i<j}Y_{ij}S_iS_j$$
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.682 Boltzmann measure $\frac1Ze^{\mathscr
-                                            H}$ & posterior $P(S|Y)$\\
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<recently read> \mathscr 
-                         
-l.683 Hamiltonian $\mathscr
-                            H$ & negative log-likelihood\\
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<recently read> \mathscr 
-                         
-l.728 ...ots)$ over a countable alphabet $\mathscr
-                                                   A$ with the \textbf{Marko...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.731 $$P^{t+1}(S')=\sum_{S\in\mathscr
-                                       A}T(S'|S)P^t(S)\quad\Longleftrightarr...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.736 $$P_{\rm eq}(S')=\sum_{S\in\mathscr
-                                          A}T(S'|S)P_{\rm eq}(S)$$
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.754 ... P$, e.g.\ $f(S)=e^{-\frac1\Delta\mathscr
-                                                   H(S)}$ for the SGCG poste...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[8]
-! Undefined control sequence.
-l.759 ...q}(S)}=\exp\Big[\frac1\Delta\big(\mathscr
-                                                   H(S)-\mathscr H(S')\big)\...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.759 ...g[\frac1\Delta\big(\mathscr H(S)-\mathscr
-                                                   H(S')\big)\Big]=\exp\Big[...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-l.764 ...ributions is practical. For $S\in\mathscr
-                                                   A^N$ ($\mathscr A$ discre...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<recently read> \mathscr 
-                         
-l.764 ...ctical. For $S\in\mathscr A^N$ ($\mathscr
-                                                   A$ discrete or continuous...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<argument> \dd 
-               w
-l.793 $$\frac{\dd w}{\dd t}
-                           =-\nabla_wU(w(t))+\sqrt2\,\xi(t),$$
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<argument> \dd 
-               t
-l.793 $$\frac{\dd w}{\dd t}
-                           =-\nabla_wU(w(t))+\sqrt2\,\xi(t),$$
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[9] [10]
-
-! Package pgfkeys Error: I do not know the key '/tcb/finite kernel ($d', to whi
-ch you passed '1$)', and I am going to ignore it. Perhaps you misspelled it.
-
-See the pgfkeys package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
+pdfTeX warning (ext4): destination with the same identifier (name{defn.4}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.532 \refstepcounter{defn}
+                           \label{res:5.4}% [5 <./4.png>]pdfTeX warning (ext4):
+ destination with the same identifier (name{defn.5}) has been already used, dup
+licate ignored
+<to be read again> 
+                   \relax 
+l.552 ...f:5.5}{Def}{One-hot encoding and softmax}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.560 ...defbox}{def:5.6}{Def}{Cross-entropy loss}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.572 ...f:5.7}{Def}{$k$-nearest neighbours (KNN)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.592 ...{Def}{Singular value decomposition (SVD)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.602 ...{res:6.2}{Result}{How to compute the SVD}
+                                                   [6]pdfTeX warning (ext4): de
+stination with the same identifier (name{defn.3}) has been already used, duplic
+ate ignored
+<to be read again> 
+                   \relax 
+l.612 ...}{res:6.3}{Result}{Young--Eckart theorem}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.624 ...{def:6.4}{Def}{Matrix completion problem}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.5}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.636 ...defbox}{def:6.5}{Def}{PCA in three steps}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.663 \begin{defbox}{def:7.1}{Def}{The SGCG model}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.680 ...}{res:7.2}{Result}{Posterior of the SGCG}
+                                                   [7]pdfTeX warning (ext4): de
+stination with the same identifier (name{defn.3}) has been already used, duplic
+ate ignored
+<to be read again> 
+                   \relax 
+l.687 ...x}{def:7.3}{Def}{Hamiltonian of the SGCG}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.692 ...s $\leftrightarrow$ inference dictionary}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.5}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.705 ...f:7.5}{Def}{Maximum likelihood estimator}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.714 ...7.6}{Def}{Maximum a posteriori estimator}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.724 ...7}{Def}{Metropolis-Hastings for the SGCG}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.8}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.741 \begin{defbox}{def:7.8}{Def}{Markov chain}
+                                                pdfTeX warning (ext4): destinat
+ion with the same identifier (name{defn.9}) has been already used, duplicate ig
+nored
+<to be read again> 
+                   \relax 
+l.749 ...f}{Equilibrium (stationary) distribution}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.10}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.755 ...ef:7.10}{Def}{Detailed balance condition}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.11}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.761 ...f}{General Metropolis-Hastings algorithm}
+                                                   [8]pdfTeX warning (ext4): de
+stination with the same identifier (name{defn.12}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.777 ...ef:7.12}{Def}{Gibbs sampling (heat bath)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.13}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.786 ...}{Result}{Gibbs conditional for the SGCG}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.14}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.795 ...fbox}{def:7.14}{Def}{Simulated annealing}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.15}) has been already used, duplicate
+ ignored
+<to be read again> 
+                   \relax 
+l.805 ...defbox}{def:7.15}{Def}{Langevin sampling}
+                                                   [9]pdfTeX warning (ext4): de
+stination with the same identifier (name{defn.1}) has been already used, duplic
+ate ignored
+<to be read again> 
+                   \relax 
+l.845 ...n{defbox}{def:8.1}{Def}{Clustering setup}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.852 \begin{defbox}{def:8.2}{Def}{$k$-means loss}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.860 ...efbox}{def:8.3}{Def}{$k$-means algorithm}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.871 ...f:8.4}{Def}{Gaussian Mixture Model (GMM)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.892 ...ox}{res:9.1}{Result}{Representer theorem}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.921 ....2}{Def}{Gram matrix and kernelized loss}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.928 ...:9.3}{Def}{Kernels and kernel regression}
+                                                   [10]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.4}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.939 \begin{defbox}{def:9.4}{Def}{Feature map}
+                                               pdfTeX warning (ext4): destinati
+on with the same identifier (name{defn.5}) has been already used, duplicate ign
+ored
+<to be read again> 
+                   \relax 
+l.949 ...inite feature map, finite kernel ($d=1$)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.955 ...}{Result}{Feature spaces for general $d$}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.978 ...f:9.7}{Def}{Support Vector Machine (SVM)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.999 ...ef:10.1}{Def}{Random features regression}
+                                                   [11]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.2}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.1014 ...def:10.2}{Def}{Two-layer neural network}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1025 \begin{defbox}{def:10.3}{Def}{Terminology}
+                                                 pdfTeX warning (ext4): destina
+tion with the same identifier (name{defn.4}) has been already used, duplicate i
+gnored
+<to be read again> 
+                   \relax 
+l.1036 ...ox}{def:10.4}{Def}{Activation functions}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.5}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1049 ...Result}{Universal approximation theorem}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1059 ...ef:10.6}{Def}{Deep feed-forward network}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1073 ...ox}{def:10.7}{Def}{The four ingredients}
+                                                   [12]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.8}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.1086 ...f:10.8}{Def}{Back-propagation algorithm}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1115 ...ef:11.1}{Def}{Convolutional layer in 1D}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1121 ...ef:11.2}{Def}{Convolutional layer in 2D}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1129 ...in{defbox}{def:11.3}{Def}{Pooling layer}
+                                                   [13]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.1}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.1150 ...{defbox}{def:12.1}{Def}{Attention layer}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1157 ...2.2}{Def}{Softmax dot-product attention}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.3}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1166 ...ox}{def:12.3}{Def}{Multi-head attention}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1188 ...defbox}{def:12.4}{Def}{Token embeddings}
+                                                   [14]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.5}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.1196 ...def:12.5}{Def}{Positional encoding (PE)}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1212 ...{Def}{Vanishing and exploding gradients}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1218 ...box}{def:12.7}{Def}{Layer normalization}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.8}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1227 ...box}{def:12.8}{Def}{Residual connection}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.9}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1238 ...fbox}{def:12.9}{Def}{GPT-2 architecture}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.1}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1260 ...4.1}{Def}{PCA as a self-supervised task}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.2}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1266 \begin{defbox}{def:14.2}{Def}{Auto-encoder}
+                                                   [15]pdfTeX warning (ext4): d
+estination with the same identifier (name{defn.3}) has been already used, dupli
+cate ignored
+<to be read again> 
+                   \relax 
+l.1279 ...ox}{def:14.3}{Def}{Autoregressive model}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.4}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1293 ...Generation with an autoregressive model}
                                                   
-l.935 ...inite feature map, finite kernel ($d=1$)}
-                                                  
-This error message was generated by an \errmessage
-command, so I can't give any explicit help.
-Pretend that you're Hercule Poirot: Examine all clues,
-and deduce the truth by order and method.
-
-[11]
-! Undefined control sequence.
-<argument> ...(l)}\big ( W^{(l)} z \big ), \quadz 
-                                                  \in \mathbb {R}^{p_{l-1}},...
-l.1053 \end{gather*}
-                    
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<argument> ...(l)}\big ( W^{(l)} z \big ), \quadz 
-                                                  \in \mathbb {R}^{p_{l-1}},...
-l.1053 \end{gather*}
-                    
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[12] [13] [14] [15]
-Underfull \hbox (badness 10000) in paragraph at lines 1292--1292
+Underfull \hbox (badness 10000) in paragraph at lines 1306--1306
 []\OT1/cmr/bx/n/9 Data
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1293--1294
+Underfull \hbox (badness 10000) in paragraph at lines 1307--1308
 []\OT1/cmr/m/n/9 sequentially un-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1294--1294
+Underfull \hbox (badness 10000) in paragraph at lines 1308--1308
 []\OT1/cmr/m/n/9 add
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1294--1295
+Underfull \hbox (badness 10000) in paragraph at lines 1308--1309
 []\OT1/cmr/m/n/9 sequentially de-
  []
 
-! Undefined control sequence.
-<argument> \dd 
-               \tilde y
-l.1329 ...e solution of $\frac{\dd\tilde y}{\dd t}
-                                                  =b(y,t)$ with the initial ...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-! Undefined control sequence.
-<argument> \dd 
-               t
-l.1329 ...e solution of $\frac{\dd\tilde y}{\dd t}
-                                                  =b(y,t)$ with the initial ...
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-[16] [17] (./main.aux)
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
+pdfTeX warning (ext4): destination with the same identifier (name{defn.5}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1312 ...{defbox}{def:14.5}{Def}{Diffusion model}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.6}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1323 ...ef:14.6}{Def}{Diffusion reverse process}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.7}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1335 ....7}{Result}{Where the update comes from}
+                                                  pdfTeX warning (ext4): destin
+ation with the same identifier (name{defn.8}) has been already used, duplicate 
+ignored
+<to be read again> 
+                   \relax 
+l.1348 ...f}{Generative Adversarial Network (GAN)}
+                                                   [16] [17] (./main.aux)
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 22854 strings out of 480247
- 487266 string characters out of 5896150
- 834076 words of memory out of 5000000
- 40410 multiletter control sequences out of 15000+600000
- 475966 words of font info for 54 fonts, out of 8000000 for 9000
+ 29308 strings out of 480247
+ 585634 string characters out of 5896150
+ 954288 words of memory out of 5000000
+ 46634 multiletter control sequences out of 15000+600000
+ 476790 words of font info for 59 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 109i,14n,115p,728b,994s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 109i,14n,115p,728b,1021s stack positions out of 5000i,500n,10000p,200000b,80000s
  </sessions/rcw-01wkaj84jkhrj1dvby8sqshu/.texlive2021/texmf-var/fonts/pk/ljfo
 ur/jknappen/ec/tcrm0900.600pk></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
@@ -1097,11 +1576,12 @@ blic/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
 sfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
 cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 /msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/
-msbm7.pfb>
-Output written on main.pdf (17 pages, 688144 bytes).
+msbm7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs5.pfb>
+Output written on main.pdf (17 pages, 700030 bytes).
 PDF statistics:
- 196 PDF objects out of 1000 (max. 8388607)
- 110 compressed objects within 2 object streams
- 0 named destinations out of 1000 (max. 500000)
+ 381 PDF objects out of 1000 (max. 8388607)
+ 290 compressed objects within 3 object streams
+ 138 named destinations out of 1000 (max. 500000)
  172 words of extra memory for PDF output out of 10000 (max. 10000000)
 

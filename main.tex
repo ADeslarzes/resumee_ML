@@ -1,6 +1,7 @@
 \documentclass[9pt,a4paper]{extarticle}
 \usepackage[margin=1.1cm]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}   % \mathscr
 \usepackage{multicol}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
@@ -24,13 +25,25 @@
     boxsep=1pt, title style={left}
   }
 }
-\newtcolorbox{defbox}[1]{defstyle, title=#1}
 
 % Rule used throughout:
 %   BOX  = what must be known by heart: definitions (Def) and final formulas (Result)
 %   PLAIN = context, derivation steps, case analyses, examples, remarks
 
 \newcommand{\ii}{\mathbb{I}}
+\newcommand{\dd}{\mathrm{d}}   % differential d, used in the Langevin / diffusion sections
+
+% ---------- numbering and cross-references ----------
+\usepackage[colorlinks=true,linkcolor=defmaroon,citecolor=defmaroon,urlcolor=defmaroon]{hyperref}
+\newcounter{defn}
+\newcommand{\defchap}{0}
+\renewcommand{\thedefn}{\defchap.\arabic{defn}}
+% \mlsection{<chapter number>}{<title>}: prints the heading and restarts the Def/Result counter
+\newcommand{\mlsection}[2]{\section*{#1. #2}\renewcommand{\defchap}{#1}\setcounter{defn}{0}}
+% \begin{defbox}{<label>}{<kind>}{<name>} -- kind is Def or Result, number is automatic
+\newcommand{\defnumber}[1]{\refstepcounter{defn}\label{#1}\thedefn}
+\newtcolorbox{defbox}[3]{defstyle, title={#2 \defnumber{#1}: #3}}
+
 \pagestyle{empty}
 
 \begin{document}
@@ -40,9 +53,9 @@
 \end{center}
 
 % =====================================================================
-\section*{1. ML problem types}
+\mlsection{1}{ML problem types}
 
-\begin{defbox}{Def 1.1: Supervised learning}
+\begin{defbox}{def:1.1}{Def}{Supervised learning}
 Learn from \emph{labeled} samples to predict the labels of new samples.\\
 \textbf{Data:} training set $\{X_\mu,y_\mu\}_{\mu=1}^n$ with samples $X_\mu\in\mathbb R^d$ and labels $y_\mu\in S$:
 \begin{itemize}
@@ -53,7 +66,7 @@ Learn from \emph{labeled} samples to predict the labels of new samples.\\
 \end{defbox}
 Examples: cat/dog image classification; survival time of a patient from medical data.
 
-\begin{defbox}{Def 1.2: Unsupervised learning}
+\begin{defbox}{def:1.2}{Def}{Unsupervised learning}
 Dataset with \emph{no} predefined labels. Types:
 \begin{itemize}
   \item Dimensionality reduction / representation learning: represent high-dim.\ data by a shorter, useful vector keeping the essential information. \emph{Clustering} (grouping data into types) is one kind.
@@ -62,17 +75,17 @@ Dataset with \emph{no} predefined labels. Types:
 \end{defbox}
 Examples: protein sequence generation; grouping cells into cell types from gene expression.
 
-\begin{defbox}{Def 1.3: Self-supervised learning}
+\begin{defbox}{def:1.3}{Def}{Self-supervised learning}
 Uses pieces of the training data as labels, so unsupervised tasks are solved with supervised-type methods. Dominant in modern ML (ChatGPT: the next word is the ``label'').
 \end{defbox}
 
-\begin{defbox}{Def 1.4: Reinforcement learning}
+\begin{defbox}{def:1.4}{Def}{Reinforcement learning}
 An \emph{agent} learns by interacting with an environment: it takes actions, receives rewards or penalties, and adjusts its strategy by trial and error to maximize the total reward.
 \end{defbox}
 Examples: playing Go; a robot learning to walk. Not covered in this course.
 
 % =====================================================================
-\section*{2. Linear regression}
+\mlsection{2}{Linear regression}
 
 \subsection*{2.1 Model}
 Fit a line through $n$ points $\{(z_\mu,y_\mu)\}_{\mu=1}^n$, with residuals $\varepsilon_\mu$ (also called intercept in sklearn):
@@ -80,7 +93,7 @@ $$y_\mu=w_1z_\mu+w_0+\varepsilon_\mu$$
 Two goals: \emph{prediction} ($y$ at a new $z$) and \emph{estimation} (parameters with a meaning, e.g.\ $w_1$ = speed).
 
 \subsection*{2.2 Least squares}
-\begin{defbox}{Def 2.1: Square loss (MSE)}
+\begin{defbox}{def:2.1}{Def}{Square loss (MSE)}
 $$\mathcal L(w)=\frac1n\sum_{\mu=1}^n\varepsilon_\mu^2=\frac1n\sum_{\mu=1}^n(y_\mu-w_1z_\mu-w_0)^2$$
 \emph{Ordinary Least Squares} (OLS): $\hat w_0,\hat w_1$ minimize $\mathcal L$.
 \end{defbox}
@@ -91,13 +104,13 @@ $\mathcal L$ is quadratic, so the stationary point is the minimum:
 \end{gather*}
 Multiply the 1st by $n$, the 2nd by $\sum_\mu z_\mu$, subtract $\Rightarrow$ $w_0$ drops out.
 
-\begin{defbox}{Result 2.2: OLS estimator (1D)}
+\begin{defbox}{res:2.2}{Result}{OLS estimator (1D)}
 $$\hat w_1=\frac{\overline{zy}-\bar z\,\bar y}{\overline{z^2}-\bar z^{\,2}},\qquad
 \hat w_0=\bar y-\bar z\,\hat w_1,\qquad \bar z:=\frac1n\sum_{\mu=1}^n z_\mu$$
 \end{defbox}
 
 \subsection*{2.3 Matrix notation}
-\begin{defbox}{Def 2.3: Matrix notation}
+\begin{defbox}{def:2.3}{Def}{Matrix notation}
 $X\in\mathbb R^{n\times d}$ input data, $y\in\mathbb R^n$ labels, $w\in\mathbb R^d$ weights;
 $n$ = number of samples, $d$ = input dimension. Row $X_\mu\in\mathbb R^d$ = one sample, column = one attribute.
 \begin{gather*}
@@ -108,7 +121,7 @@ Prediction: $y_{\rm new}=X_{\rm new}^\top\hat w$.
 \end{defbox}
 1D example: rows of $X$ are $(z_\mu,\,1)$, $w=(w_1,w_0)^\top$.
 
-\begin{defbox}{Def 2.4: $L^p$ norm}
+\begin{defbox}{def:2.4}{Def}{$L^p$ norm}
 For $p\ge1$ and $x\in\mathbb R^d$: \ $\|x\|_p=\big(|x_1|^p+\dots+|x_d|^p\big)^{1/p}$. \ $p=2$: Euclidean norm.
 \end{defbox}
 
@@ -118,7 +131,7 @@ $$0\overset{!}{=}\frac{\partial\mathcal L}{\partial w_k}=-\frac2n\sum_{\mu=1}^n\
 Compact version: $\mathcal L=\frac1n\big(y^\top y-y^\top Xw-w^\top X^\top y+w^\top X^\top Xw\big)$, \
 $\nabla_w\mathcal L=\frac1n\big(-2X^\top y+2X^\top Xw\big)\overset{!}{=}\vec 0$.
 
-\begin{defbox}{Result 2.5: Normal equation \& OLS solution}
+\begin{defbox}{res:2.5}{Result}{Normal equation \& OLS solution}
 $$X^\top y=X^\top X\,\hat w\quad\Rightarrow\quad \hat w=(X^\top X)^{-1}X^\top y$$
 (if $X^\top X$ is invertible).\\
 $X^\top X\in\mathbb R^{d\times d}$: covariance matrix. \ $X^+:=(X^\top X)^{-1}X^\top$: pseudo-inverse of $X$.
@@ -133,7 +146,7 @@ Invertibility of $X^\top X$:
 $\operatorname{rank}(X)=d$ (columns independent) $\Rightarrow$ $\hat w$ unique.
 $d>n$ $\Rightarrow$ $X^\top X$ singular $\Rightarrow$ infinitely many $\hat w$ with zero loss ($y=X\hat w$). Common in ML (e.g.\ $d=10^6$ pixels, $n=1000$ patients). Which $w$ to pick? One with small $L_2$ norm.
 
-\begin{defbox}{Def 2.6: Ridge regression ($L_2$ regularization)}
+\begin{defbox}{def:2.6}{Def}{Ridge regression ($L_2$ regularization)}
 Add the regularization term (penalty) $\|w\|_2^2=\sum_k w_k^2$ with strength $\lambda>0$:
 $$\mathcal L(w)=\frac1n\sum_{\mu=1}^n\big(y_\mu-(Xw)_\mu\big)^2+\frac\lambda n\sum_{k=1}^d w_k^2$$
 Larger $\lambda$ $\Rightarrow$ weights closer to $0$.
@@ -142,7 +155,7 @@ Stationarity:
 $$0\overset{!}{=}n\frac{\partial\mathcal L}{\partial w_k}=-2\sum_{\mu=1}^n\big(y_\mu-(Xw)_\mu\big)X_{\mu k}+2\lambda w_k$$
 $\Rightarrow X^\top y=X^\top Xw+\lambda w=(X^\top X+\lambda\ii)\,w$.
 
-\begin{defbox}{Result 2.7: Ridge solution}
+\begin{defbox}{res:2.7}{Result}{Ridge solution}
 $$\hat w=(X^\top X+\lambda\ii)^{-1}X^\top y$$
 $X^\top X+\lambda\ii$ is always invertible for $\lambda>0$.
 \end{defbox}
@@ -151,7 +164,7 @@ Open questions (how to choose $\lambda$? why $L_2$?) $\to$ validation.
 
 \subsection*{2.5 Polynomial regression}
 Solutions of $y=Xw$:
-\begin{defbox}{Def 2.8: Polynomial regression}
+\begin{defbox}{def:2.8}{Def}{Polynomial regression}
 Degree-$p$ model $y=\sum_{k=1}^p w_kz^k+w_0$: a special case of linear regression with $w\in\mathbb R^{p+1}$, $y\in\mathbb R^n$, $X\in\mathbb R^{n\times(p+1)}$:
 $$X=\begin{pmatrix}z_1^p&z_1^{p-1}&\dots&z_1&1\\ \vdots&\vdots&dots&\vdots&\vdots\\ z_n^p&z_n^{p-1}&\dots&z_n&1\end{pmatrix},\quad w=\begin{pmatrix}w_p\\ \vdots\\ w_0\end{pmatrix}$$
 \end{defbox}
@@ -163,19 +176,19 @@ $$X=\begin{pmatrix}z_1^p&z_1^{p-1}&\dots&z_1&1\\ \vdots&\vdots&dots&\vdots&\vdot
 \end{itemize}
 For $p+1\ge n$ a polynomial passes exactly through all points --- not always desirable.
 
-\begin{defbox}{Def 2.9: Overfitting \& underfitting}
+\begin{defbox}{def:2.9}{Def}{Overfitting \& underfitting}
 \textbf{Overfitting:} model too complex, fits the noise as well as the underlying process, fails to generalize.\\
 \textbf{Underfitting:} model too simple to capture the underlying process.
 \end{defbox}
 Example ($y=x^3+\varepsilon$): degree 1 underfits, degree 3 fits well, degree 20 overfits. Both are quantified through validation. 
 
 \subsection*{2.6 Validation}
-\begin{defbox}{Def 2.10: Hyperparameter}
+\begin{defbox}{def:2.10}{Def}{Hyperparameter}
 Parameter that controls the learning algorithm but is not learned from the training data (e.g.\ degree $p$, strength $\lambda$).
 \end{defbox}
 Choosing it by the training error is misleading (degree 20 fits perfectly) $\to$ set part of the data aside.
 
-\begin{defbox}{Def 2.11: Validation methodology}
+\begin{defbox}{def:2.11}{Def}{Validation methodology}
 Split the data into training, validation and test sets:
 \begin{enumerate}
   \item \textbf{Training $n_{train}$ (50\%):} for each hyperparameter value, minimize the loss on the training set $\to\hat w$.
@@ -201,28 +214,28 @@ Validation error vs.\ model complexity ($p\uparrow$: more complex; $\lambda\upar
 
 
 
-\begin{defbox}{Def 2.12: Bias--variance tradeoff}
+\begin{defbox}{def:2.12}{Def}{Bias--variance tradeoff}
 \textbf{Bias:} the class of model functions is far from the ground truth. High for simple models, close to $0$ for complex ones.\\
 \textbf{Variance:} fluctuations of the fitted prediction due to noise in the dataset (finite training set, label noise). Small for simple models, grows for complex ones.\\
 High bias + low variance = underfitting; low bias + high variance = overfitting. Goal: both low.
 \end{defbox}
 % =====================================================================
-\section*{3. Introduction to statistical inference}
+\mlsection{3}{Introduction to statistical inference}
 
 \subsection*{3.1 Basic probability theory}
 Notation: $P(X\text{ satisfies condition})$ = probability that the random variable $X$ satisfies the condition; $P(x)$ = probability of the event $X=x$.
 
-\begin{defbox}{Def 3.1: Discrete random variable}
+\begin{defbox}{def:3.1}{Def}{Discrete random variable}
 Takes a countable number of distinct values (e.g.\ a dice roll). $X$ over the alphabet $\mathscr A_x=\{a_1,a_2,\dots\}$ is defined by its \textbf{probability mass function}:
 $$P(X=a_i)=p_i,\qquad p_i\ge0,\qquad \sum_i p_i=1$$
 \end{defbox}
 
-\begin{defbox}{Def 3.2: Continuous random variable}
+\begin{defbox}{def:3.2}{Def}{Continuous random variable}
 Takes any value on an uncountable support $\mathscr A_x$, e.g.\ $\mathbb R$ or $[0,1]$ (water temperature in lake Geneva). Defined by its \textbf{probability density function} $p(x)$:
 $$p(x)dx=P(x<X<x+dx),\quad p(x)\ge0,\quad \int_{\mathscr A}p(x)dx=1$$
 \end{defbox}
 
-\begin{defbox}{Def 3.3: Joint probability \& independence}
+\begin{defbox}{def:3.3}{Def}{Joint probability \& independence}
 \textbf{Joint probability:} probability that two random variables $X,Y$ fall into particular sets of values simultaneously.\\
 Two \textbf{events} $A,B$, resp.\ two \textbf{random variables} $X,Y$, are \textbf{independent} if
 \begin{gather*}
@@ -232,19 +245,19 @@ P(X\in A,\,Y\in B)=P(X\in A)\,P(Y\in B)
 \end{defbox}
 Intuition: $X,Y$ independent $\Leftrightarrow$ knowing one tells nothing about the other (e.g.\ flipping 2 coins).
 
-\begin{defbox}{Def 3.4: Marginal probability}
+\begin{defbox}{def:3.4}{Def}{Marginal probability}
 Distribution of one variable obtained from a joint distribution of several variables, here from the joint density $p(x,y)$:
 $$p(x)=\int_y p(x,y)d y,\qquad p(y)=\int_x p(x,y)d x$$
 \end{defbox}
 
-\begin{defbox}{Def 3.5: Conditional probability}
+\begin{defbox}{def:3.5}{Def}{Conditional probability}
 Probability of an outcome given that a particular event occurred (e.g.\ passing the exam given that you did the exercises):
 $$P(A|B)=\frac{P(A\cap B)}{P(B)},\qquad p_{X|Y}(x|y)=\frac{p_{X,Y}(x,y)}{p_y(y)}$$
 \end{defbox}
 By definition $\int_x p_{X|Y}(x|y)d x=1$, and the product rule follows:
 $$P(A\cap B)=P(A|B)P(B)=P(B|A)P(A).$$
 
-\begin{defbox}{Result 3.6: Bayes' theorem (rule / formula)}
+\begin{defbox}{res:3.6}{Result}{Bayes' theorem (rule / formula)}
 $$P(A|B)=\frac{P(B|A)P(A)}{P(B)}$$
 Direct consequence of the product rule above.
 \end{defbox}
@@ -253,7 +266,7 @@ Bayes' formula inverts conditional probabilities: it gives the probability of a 
 \subsection*{3.2 Statistical inference}
 A ground truth process parametrized by $\theta_*$ generates the observable data $D$. We assume we know the prior $P(\theta):=P(\theta_*=\theta)$ and the conditional $P(D|\theta):=P(D_{\rm observed}=D\,|\,\theta_*=\theta)$.
 
-\begin{defbox}{Def 3.7: Statistical inference}
+\begin{defbox}{def:3.7}{Def}{Statistical inference}
 Estimate the parameters $\theta_*$ of the process that generated the observed data $D$, from the probability of $\theta$ conditioned on $D$ (Bayes):
 $$P(\theta|D)=\frac{P(D|\theta)P(\theta)}{P(D)}$$
 \begin{itemize}
@@ -265,7 +278,7 @@ $$P(\theta|D)=\frac{P(D|\theta)P(\theta)}{P(D)}$$
 \end{defbox}
 The evidence usually need not be computed if only the \emph{maximum} of the posterior is wanted.
 
-\begin{defbox}{Def 3.8: ML and MAP estimation}
+\begin{defbox}{def:3.8}{Def}{ML and MAP estimation}
 \textbf{Maximum likelihood (ML):} parameters maximizing the likelihood of the observed data. Needs no prior.\\
 \textbf{Maximum a posteriori (MAP):} parameters maximizing the posterior. Needs a prior.
 \begin{gather*}
@@ -288,7 +301,7 @@ maximized numerically over $\lambda$. The result $\hat\lambda$ need not lie in t
 \subsection*{3.3 Probabilistic view of linear regression}
 Same problem as Sec.\,2, treated as statistical inference instead of pure optimization.
 
-\begin{defbox}{Def 3.9: Generative model of the labels}
+\begin{defbox}{def:3.9}{Def}{Generative model of the labels}
 A ground truth process takes $X_\mu\in\mathbb R^d$ and generates $y_\mu\in\mathbb R$ with weights $w^*$ drawn from $\mathcal N(0,\sigma I_d)$ and i.i.d.\ Gaussian noise $\xi_\mu$ of variance $\Delta$:
 \begin{gather*}
 y_\mu=X_\mu^\top w^*+\xi_\mu\\
@@ -301,18 +314,18 @@ $$P(y|w,X)=\frac{1}{(\sqrt{2\pi\Delta})^{\,n}}\exp\Big[-\frac{1}{2\Delta}\sum_{\
 This has the form $c_1e^{-c_2f(X,y,w)}$ with $c_1,c_2>0$, so taking the logarithm simplifies the maximization:
 $$\arg\max_wc_1e^{-c_2f}=\arg\max_w(-c_2f)=\arg\min_wf(X,y,w).$$
 
-\begin{defbox}{Result 3.10: MLE of linear regression}
+\begin{defbox}{res:3.10}{Result}{MLE of linear regression}
 $\hat w_{\rm ML}=\arg\max_wP(y|X,w)$, i.e.\ after taking the logarithm
 $$\hat w_{\rm ML}=\arg\min_w\sum_{\mu=1}^n\Big(y_\mu-\sum_{i=1}^dX_{\mu i}w_i\Big)^2$$
 \textbf{Therefore ordinary least squares finds the MLE under the assumption of i.i.d.\ additive Gaussian noise.}
 \end{defbox}
-The MLE is simultaneously the minimizer of the square loss (Def 2.1): the equivalence comes from the assumption on the noise structure.
+The MLE is simultaneously the minimizer of the square loss (Def~\ref{def:2.1}): the equivalence comes from the assumption on the noise structure.
 
 With Bayes' theorem the posterior reads $P(w|X,y)=\frac{P(y|w,X)P(w|X)}{P(y|X)}$, explicitly
 $$P(w|X,y)=\frac{1}{P(y|X)}\frac{e^{-\frac{1}{2\Delta}\sum_\mu(y_\mu-\sum_iX_{\mu i}w_i)^2}}{(2\pi\Delta)^{n/2}}\cdot\frac{e^{-\frac{1}{2\sigma}\sum_iw_i^2}}{(2\pi\sigma)^{d/2}}.$$
 Maximizing its logarithm and dropping the constants outside the exponentials:
 
-\begin{defbox}{Result 3.11: MAP estimator of linear regression}
+\begin{defbox}{res:3.11}{Result}{MAP estimator of linear regression}
 $$\hat w_{\rm MAP}=\arg\min_w\Big[\sum_{\mu=1}^n\Big(y_\mu-\sum_{i=1}^dX_{\mu i}w_i\Big)^2+\frac{\Delta}{\sigma}\sum_{i=1}^dw_i^2\Big]$$
 \textbf{Therefore ridge regression finds the MAP estimator under the assumption of a Gaussian prior and i.i.d.\ additive Gaussian noise}, with regularization strength $\lambda=\Delta/\sigma$.
 \end{defbox}
@@ -336,7 +349,7 @@ Different priors and noise distributions give different models. General assumpti
   \item the prior is separable (components of $w$ independent): $P(w)=\prod_{i=1}^dP(w_i)$.
 \end{itemize}
 
-\begin{defbox}{Result 3.12: MAP as a loss minimization}
+\begin{defbox}{res:3.12}{Result}{MAP as a loss minimization}
 Taking the logarithm of the posterior, dropping the constant $-\log P(y|X)$ and dividing by $n$:
 \begin{gather*}
 \max_wP(w|X,y)\ \Leftrightarrow\ \min_w\mathcal L(w),\\
@@ -345,7 +358,7 @@ Taking the logarithm of the posterior, dropping the constant $-\log P(y|X)$ and 
 The first term is the \textbf{negative log-likelihood}, the second comes from the prior.
 \end{defbox}
 
-\begin{defbox}{Def 3.13: General form of an ML optimization problem}
+\begin{defbox}{def:3.13}{Def}{General form of an ML optimization problem}
 $$\mathcal L(w)=\frac1n\sum_{\mu=1}^n\underbrace{l\big(y_\mu,f_w(X_\mu)\big)}_{\text{loss function}}+\frac{\lambda}{n}\sum_{i=1}^d\underbrace{r(w_i)}_{\text{regularization}}$$
 where $f_w(\cdot)$ is the model. Choice of prior $\leftrightarrow$ choice of $r$; choice of noise $\leftrightarrow$ choice of $l$.
 \end{defbox}
@@ -354,7 +367,7 @@ Ridge regression is the case $f_w(X)=X^\top w$, $l(y,z)=(y-z)^2$, $r(w)=w^2$.
 \subsubsection*{3.3.3 Robust regression}
 Least squares (Gaussian noise) is sensitive to \emph{outliers}: the squared differences of the outliers dominate the loss, because large noise values are very improbable under a Gaussian. Fix: a noise distribution with heavier tails, i.e.\ larger probabilities for large noise values.
 
-\begin{defbox}{Def 3.14: Laplace noise and MAE loss}
+\begin{defbox}{def:3.14}{Def}{Laplace noise and MAE loss}
 Laplace noise distribution, with zero mean $\mu=0$:
 $$P(x)\sim\exp(-\gamma|x-\mu|)$$
 leads to the \textbf{mean absolute error} (MAE) loss
@@ -365,7 +378,7 @@ MAE is more robust to outliers than MSE: large errors contribute linearly instea
 \subsubsection*{3.3.4 Sparse linear regression (Lasso)}
 To select only a few important features, we want $\hat w$ \emph{sparse} (most components equal to $0$). This is obtained by assuming a Laplace prior with zero mean on the weights.
 
-\begin{defbox}{Def 3.15: $L_1$ regularization and Lasso regression}
+\begin{defbox}{def:3.15}{Def}{$L_1$ regularization and Lasso regression}
 Laplace prior $\Rightarrow$ regularization
 $$r(w)=\|w\|_1=\sum_{i=1}^d|w_i|$$
 Linear model with square loss and $L_1$ regularization = \textbf{Lasso regression}:
@@ -389,12 +402,12 @@ The Lasso loss has \emph{no closed-form solution}: it is minimized with an itera
 
 
 % =====================================================================
-\section*{4. Gradient Descent}
+\mlsection{4}{Gradient Descent}
 
 \subsection*{4.1 Basic algorithm}
 For most losses there is no explicit formula for the minimizer (e.g.\ the Lasso loss), so we use an iterative algorithm. Gradient descent (GD) applies when the loss is differentiable --- or when a subgradient can be defined where it is not. It rests on one observation: if $f$ is differentiable around $x_0$, the direction $-\nabla f(x_0)$ is the direction of fastest decrease of $f$.
 
-\begin{defbox}{Def 4.1: Gradient descent}
+\begin{defbox}{def:4.1}{Def}{Gradient descent}
 Require $w_0\in\mathbb R^d$, $\mathcal L(\cdot):\mathbb R^d\to\mathbb R$, $\gamma>0$, $\delta>0$, $t_{\max}\in\mathbb N$.
 $$w^{(0)}\leftarrow w_0,\qquad w^{(t)}\leftarrow w^{(t-1)}-\gamma\nabla_w\mathcal L\big(w^{(t-1)}\big)$$
 componentwise $\ w_i^{t+1}=w_i^t-\gamma\dfrac{\partial\mathcal L(\vec w)}{\partial w_i}\Big|_{\vec w^t}$, \ repeated
@@ -408,7 +421,7 @@ Three ingredients:
 \end{itemize}
 \textbf{Early stopping:} stop before full convergence, when the validation error stops decreasing or starts increasing; $t_{\max}$ is then a hyperparameter chosen by validation. Useful because the training loss decreases monotonically while the validation loss can increase (overfitting).
 
-\begin{defbox}{Def 4.2: Learning rate as the width of a parabola}
+\begin{defbox}{def:4.2}{Def}{Learning rate as the width of a parabola}
 GD approximates $\mathcal L$ around $w^t$ by a parabola with the same value and first derivative, and second derivative set to $\frac{1}{2\gamma}$:
 $$\mathcal L(w)\approx\mathcal L(w^t)+\frac{\partial\mathcal L(w)}{\partial w}\Big|_{w^t}(w-w^t)+\frac12\frac1\gamma(w-w^t)^2$$
 Minimizing this approximation gives exactly the GD update.
@@ -418,7 +431,7 @@ So $\gamma$ is the ``width'' of the approximating parabola: small $\gamma$ = nar
 \subsection*{4.2 Implicit regularization of gradient descent}
 In the high-dimensional regime $d>n$ (common in modern ML), the OLS loss has many global minimizers with loss exactly zero, called \textbf{interpolants}. Geometrically they form a ``canyon'': a linear subspace on which the loss vanishes.
 
-\begin{defbox}{Result 4.3: Implicit bias of gradient descent}
+\begin{defbox}{res:4.3}{Result}{Implicit bias of gradient descent}
 If GD with a small enough learning rate is applied to linear regression with square loss, initialized at $w^0=\vec0$, and run until convergence, then it converges to the \textbf{minimum norm interpolant}: among all minimizers of the loss, the one with the smallest $L_2$ norm.
 \end{defbox}
 Justification, in three facts:
@@ -431,7 +444,7 @@ So without adding any regularization term, GD --- through its initialization at 
 
 \subsection*{4.3 Variants of gradient descent}
 
-\begin{defbox}{Def 4.4: Subgradient descent}
+\begin{defbox}{def:4.4}{Def}{Subgradient descent}
 If $\mathcal L$ is not differentiable everywhere but has left and right derivatives at those points,
 $$a=\lim_{w\to w_0^-}\frac{\mathcal L(w)-\mathcal L(w_0)}{w-w_0},\qquad
 b=\lim_{w\to w_0^+}\frac{\mathcal L(w)-\mathcal L(w_0)}{w-w_0},$$
@@ -439,13 +452,13 @@ any value in $[a,b]$ (a \textbf{subgradient}) can replace the partial derivative
 \end{defbox}
 Example: in Lasso, when $w_i=0$ the term $|w_i|$ has left and right derivatives $-1$ and $+1$, so any value in $[-1,+1]$ can be used (typically $0$).
 
-\begin{defbox}{Def 4.5: Stochastic gradient descent (SGD)}
+\begin{defbox}{def:4.5}{Def}{Stochastic gradient descent (SGD)}
 Instead of the full gradient over the $n$ samples, use a \textbf{mini-batch} $B_t\subset\{1,\dots,n\}$ (a small subset of the training set), the dataset being randomly partitioned into disjoint mini-batches of equal size $B_1\sqcup\dots\sqcup B_{t_{\max}}=\{1,\dots,n\}$:
 $$w_i^{t+1}=w_i^t-\gamma\Big(\frac1n\sum_{\mu\in B_t}\frac{\partial l(y_\mu,f_w(X_\mu))}{\partial w_i}+\frac\lambda n\frac{\partial r(w_i)}{\partial w_i}\Big)$$
 \end{defbox}
 The process is repeated for several \textbf{epochs}, reshuffling the mini-batches at each pass. Batch size $|B_t|$ and number of epochs are hyperparameters set by validation. Iterations are faster by a factor $n/|B_t|$, and the noise introduced by the mini-batches is often beneficial for generalization.
 
-\begin{defbox}{Def 4.6: Momentum}
+\begin{defbox}{def:4.6}{Def}{Momentum}
 Accumulate past gradients in an exponential moving average $m^{(t)}$:
 \begin{gather*}
 m^{(t)}=\beta m^{(t-1)}+(1-\beta)\nabla_w\mathcal L\big(w^{(t-1)}\big)\\
@@ -454,7 +467,7 @@ w^{(t)}=w^{(t-1)}-\gamma m^{(t)}
 \end{defbox}
 Helps to cross flat regions and narrow local minima, accelerates convergence, and reduces the ``zig-zag'' oscillations caused by mini-batch noise.
 
-\begin{defbox}{Def 4.7: Adaptive learning rate (RMSProp)}
+\begin{defbox}{def:4.7}{Def}{Adaptive learning rate (RMSProp)}
 Rescale the step per parameter by the accumulated gradient magnitude:
 \begin{gather*}
 g^{(t)}=\nabla_w\mathcal L\big(w^{(t-1)}\big),\qquad v^{(t)}=\beta v^{(t-1)}+(1-\beta)\big(g^{(t)}\big)^2\\
@@ -464,7 +477,7 @@ with $0<\varepsilon\ll1$ for numerical stability.
 \end{defbox}
 Counteracts gradients of very different scales across parameters or regions: larger steps in flat regions, smaller steps near minima.
 
-\begin{defbox}{Def 4.8: ADAM}
+\begin{defbox}{def:4.8}{Def}{ADAM}
 Combines momentum ($m$) and adaptive learning rate ($v$), with bias correction:
 \begin{gather*}
 m^{(t)}=\beta_1m^{(t-1)}+(1-\beta_1)g^{(t)}\\
@@ -475,7 +488,7 @@ w^{(t)}=w^{(t-1)}-\alpha\frac{\hat m^{(t)}}{\sqrt{\hat v^{(t)}}+\varepsilon}
 \end{defbox}
 The correction is needed because $m$ and $v$ start at $0$, which biases the first estimates towards zero; $\beta_1^t,\beta_2^t$ decay exponentially, so it stops mattering at later steps.
 
-\begin{defbox}{Def 4.9: AdamW (decoupled weight decay)}
+\begin{defbox}{def:4.9}{Def}{AdamW (decoupled weight decay)}
 With $L_2$ regularization inside the loss, the plain GD step reads
 $$w_i^{t+1}=w_i^t-\gamma\Big(\frac{\partial\mathcal L(\vec w)}{\partial w_i}\Big|_{\vec w^t}+\lambda w_i^t\Big),$$
 i.e.\ the loss gradient pushes towards smaller loss and the \textbf{weight decay} pushes towards zero. In Adam the adaptive learning rate rescales that second term inconsistently, so AdamW adds it separately:
@@ -484,12 +497,12 @@ $$w^{(t)}=w^{(t-1)}-\gamma\Big(\frac{\hat m^{(t)}}{\sqrt{\hat v^{(t)}}+\varepsil
 This controls the regularization more precisely during training; AdamW is the standard choice for training large language models and other state-of-the-art architectures.
 
 % =====================================================================
-\section*{5. Linear Classification}
+\mlsection{5}{Linear Classification}
 
 \subsection*{5.1 Binary classification}
 Task: predict discrete categories instead of a real number. Data is \textbf{linearly separable} if there exists a hyperplane such that all points of one class lie on one side and all points of the other class on the opposite side (e.g.\ two Iris species in the sepal length / width plane).
 
-\begin{defbox}{Def 5.1: Separating hyperplane}
+\begin{defbox}{def:5.1}{Def}{Separating hyperplane}
 Given samples $X^\mu\in\mathbb R^d$ and labels $y^\mu\in\{\pm1\}$, find $w\in\mathbb R^{d+1}$ such that the hyperplane
 $$w_0+\sum_{i=1}^d w_iX_i^\mu=0$$
 separates the classes, i.e.
@@ -497,12 +510,12 @@ $$w_0+\sum_{i=1}^d w_iX_i^\mu>0\iff y^\mu=+1.$$
 Appending a constant feature $1$ to each sample, this reads $Xw=0$ with $w=(w_0,\dots,w_d)^\top$ and $X$ having rows $(1,X_1^\mu,\dots,X_d^\mu)$.
 \end{defbox}
 
-\begin{defbox}{Def 5.2: Linear classifier}
+\begin{defbox}{def:5.2}{Def}{Linear classifier}
 $$y^\mu=\mathrm{sign}\big(w^\top X^\mu\big),\qquad
 \mathcal L(w)=\sum_{\mu=1}^n l\big(y_\mu,w^\top X^\mu\big)$$
 \end{defbox}
 
-\begin{defbox}{Def 5.3: Classification losses (as functions of the margin $yz$)}
+\begin{defbox}{def:5.3}{Def}{Classification losses (as functions of the margin $yz$)}
 \begin{align*}
 \text{zero-one:}&\quad l_{01}(y,z)=\tfrac12\big(1-y\cdot\mathrm{sign}(z)\big)\\
 \text{least-square:}&\quad l_{\rm LS}(y,z)=(y-z)^2\\
@@ -516,7 +529,8 @@ $$y^\mu=\mathrm{sign}\big(w^\top X^\mu\big),\qquad
 
 Zero-one counts the mismatches ($+1$ per misclassified point, $0$ otherwise) but has zero derivative almost everywhere, so it cannot be minimized by GD. Least-square treats the problem as regression on $y^\mu=w^\top X^\mu$; it also penalizes correctly classified points whose prediction is not exactly $\pm1$ (surprisingly, still a decent classifier in practice). Hinge penalizes misclassified points \emph{and} points close to the separator, so it encourages a margin and is more robust. Logistic behaves like hinge at $\pm\infty$ but is smooth at $yz=1$; linear classification with the logistic loss is called \textbf{logistic regression}.
 
-\paragraph{Result 5.4: Logistic regression as an MLE:}
+\refstepcounter{defn}\label{res:5.4}%
+\paragraph{Result \thedefn: Logistic regression as an MLE:}
 Assume a ``propensity'' $z^\mu=\sum_{i=1}^dX_i^\mu w_i^*$ to belong to the positive class, with
 \begin{align*}
 P_{\rm out}\big(y_\mu|(w^*)^TX_\mu\big)
@@ -535,7 +549,7 @@ The larger $w^\top X_\mu$, the larger $P(y_\mu=+1)$.
 \subsection*{5.2 Multiclass classification}
 With $k>2$ classes (e.g.\ handwritten digits), one can train $k$ one-vs-rest models, but this needs several models, creates data imbalance, and is ambiguous when several classifiers claim the same sample. Better: \textbf{multiclass logistic regression}.
 
-\begin{defbox}{Def 5.5: One-hot encoding and softmax}
+\begin{defbox}{def:5.5}{Def}{One-hot encoding and softmax}
 Labels are encoded as $y_\mu\in\mathbb R^k$ 
 $$ y_\mu=\begin{pmatrix}0\\ \vdots\\ 1\\ \vdots\\ 0\end{pmatrix}
 \qquad\text{1 in the $a$-th row if $y$ in class $a$}$$ The weights form a matrix $w^*\in\mathbb R^{d\times k}$, where $w^*_{:a}$ is the weight vector of class $a$:
@@ -543,7 +557,7 @@ $$p_{\mu a}=P_{\rm out}\big(y_{\mu a}=1|X_\mu,w^*\big)=\frac{\exp\{\sum_{i=1}^dX
 The function $f_a(\vec z)=\dfrac{e^{z_a}}{\sum_be^{z_b}}$ is called \textbf{softmax}.
 \end{defbox}
 
-\begin{defbox}{Def 5.6: Cross-entropy loss}
+\begin{defbox}{def:5.6}{Def}{Cross-entropy loss}
 Likelihood $P(y|X,w)=\prod_{\mu=1}^n\prod_{a=1}^k p_{\mu a}^{\,y_{\mu a}}$ with $y_{\mu a}\in \{0, 1\}$, so the negative log-likelihood is
 \begin{gather*}
 \mathcal L(w)=-\frac1n\sum_{\mu=1}^n\sum_{a=1}^k y_{\mu a}\log(p_{\mu a})\\
@@ -555,7 +569,7 @@ Minimizing over $w$ gives $\hat w$; the predicted class of a new sample is $\arg
 \subsection*{5.3 Data that are not linearly separable}
 Two ways out. First, add extra dimensions or change coordinates, e.g.\ append the feature $x_3=x_1\cdot x_2$, so that the data becomes separable in the enlarged space. Second, use a local method:
 
-\begin{defbox}{Def 5.7: $k$-nearest neighbours (KNN)}
+\begin{defbox}{def:5.7}{Def}{$k$-nearest neighbours (KNN)}
 $$\hat y_{\rm new}(X_{\rm new})=\frac1k\sum_{\mu\,:\,X_\mu\in N_k(X_{\rm new})}y_\mu$$
 with $N_k(X_{\rm new})$ the set of the $k$ closest training points to $X_{\rm new}$. $k$ is chosen by validation.
 \end{defbox}
@@ -566,7 +580,7 @@ $$r\sim\Big(1-\tfrac12^{\,1/N}\Big)^{1/d}.$$
 For $N=500$: $r\simeq0.04$ when $d=2$, but $r\simeq0.94$ when $d=100$ --- the closest point sits almost on the boundary.
 
 % =====================================================================
-\section*{6. Unsupervised learning: dimensionality reduction}
+\mlsection{6}{Unsupervised learning: dimensionality reduction}
 To escape the curse of dimensionality, transform the data into a low-dimensional representation. This is \textbf{unsupervised learning}: there are no labels to predict, only data vectors to transform. Main method here: \textbf{Principal Component Analysis} (PCA) --- an orthogonal linear transformation such that the first new coordinate is the direction of greatest variance of the data, the second the next greatest, and so on, which reduces the dimension while preserving the structure of the data.
 
 \subsection*{6.1 Examples}
@@ -575,7 +589,7 @@ To escape the curse of dimensionality, transform the data into a low-dimensional
 \textbf{Movie recommendations.} $X\in\mathbb R^{n\times d}$ with users as rows, movies as columns, $X_{ij}$ = rating of user $i$ for film $j$. The matrix is only partially filled; predicting the missing ratings is \emph{matrix completion}, obtained from a low-rank approximation of $X$.
 
 \subsection*{6.2 Singular value decomposition}
-\begin{defbox}{Def 6.1: Singular value decomposition (SVD)}
+\begin{defbox}{def:6.1}{Def}{Singular value decomposition (SVD)}
 Any real matrix $X\in\mathbb R^{n\times d}$ factorizes as
 $$X=U\Sigma V^\top$$
 with $U\in\mathbb R^{n\times n}$ orthonormal ($UU^\top=\mathbb I_n$), $V\in\mathbb R^{d\times d}$ orthonormal ($VV^\top=\mathbb I_d$), and $\Sigma\in\mathbb R^{n\times d}$ diagonal with real non-negative $\sigma_\alpha=\Sigma_{\alpha\alpha}$, the \textbf{singular values}, ordered as
@@ -585,7 +599,7 @@ Columns of $U$: \textbf{left singular vectors}; columns of $V$: \textbf{right si
 Equivalent definition: $\sigma$ is a singular value iff there are unit vectors $v\in\mathbb R^d$, $u\in\mathbb R^n$ with $Xv=\sigma u$ and $X^\top u=\sigma v$; this gives the eigen-decomposition-like form
 $$X=\sum_{\alpha=1}^{\min\{n,d\}}\sigma_\alpha u_\alpha v_\alpha^\top.$$
 
-\begin{defbox}{Result 6.2: How to compute the SVD}
+\begin{defbox}{res:6.2}{Result}{How to compute the SVD}
 \begin{gather*}
 X^\top Xv=X^\top(\sigma u)=\sigma(X^\top u)=\sigma^2v\\
 XX^\top u=X(\sigma v)=\sigma(Xv)=\sigma^2u
@@ -595,7 +609,7 @@ So the left singular vectors are the eigenvectors of $XX^\top$, the right singul
 
 \textbf{Low rank approximation.} The number of non-zero singular values equals $\mathrm{rank}(X)$. Rotating $X$ by $V$ gives $XV=U\Sigma V^\top V=U\Sigma$, which has only $r=\mathrm{rank}(X)$ non-zero columns. Since a rotation leaves the subspace spanned by the data unchanged, the data in fact lies in an $r$-dimensional subspace of $\mathbb R^d$.
 
-\begin{defbox}{Result 6.3: Young--Eckart theorem}
+\begin{defbox}{res:6.3}{Result}{Young--Eckart theorem}
 For $X\in\mathbb R^{n\times d}$ with SVD $X=U\Sigma V^\top$, the rank-$k$ approximation $X^{(k)}$ minimizing the \textbf{Frobenius norm} of the difference
 $$\|X-X^{(k)}\|_F^2=\sum_{\mu,i}\big(X_{\mu i}-X^{(k)}_{\mu i}\big)^2$$
 is given by
@@ -607,7 +621,7 @@ Intuition: $\|X\|_F^2=\mathrm{Tr}(XX^\top)=\mathrm{Tr}(\Sigma\Sigma^\top)=\sum_\
 \subsection*{6.3 Low-rank matrix completion}
 Each user is represented by a vector $U_\mu\in\mathbb R^k$ (encoding age, gender, tastes, \dots) and each movie by $V_i\in\mathbb R^k$ (genre, language, \dots), and we look for the matrices best explaining the known ratings.
 
-\begin{defbox}{Def 6.4: Matrix completion problem}
+\begin{defbox}{def:6.4}{Def}{Matrix completion problem}
 $$\min_{U^{(k)}\in\mathbb R^{n\times k},\,\tilde V^{(k)}\in\mathbb R^{d\times k}}\ \sum_{\mu,i}\Big(X_{\mu i}-\sum_{\alpha=1}^kU^{(k)}_{\mu\alpha}\tilde V^{(k)}_{i\alpha}\Big)^2$$
 This is a Frobenius norm, so by Young--Eckart the optimum is given by the first $k$ singular vectors of $X$.
 \end{defbox}
@@ -619,7 +633,7 @@ The optimal $k$ is not the full rank: a lower rank generalizes better than the a
 \subsection*{6.4 Principal Component Analysis (PCA)}
 PCA is an SVD-based dimensionality reduction technique, used for data visualization and data preprocessing. It looks for a $k$-dimensional representation of $X\in\mathbb R^{n\times d}$ that preserves the structure of the data, by selecting the directions of largest variation.
 
-\begin{defbox}{Def 6.5: PCA in three steps}
+\begin{defbox}{def:6.5}{Def}{PCA in three steps}
 \textbf{1. Center and normalize} the raw data $\tilde X_{\mu i}$ along each direction $i$:
 $$X_{\mu i}=\frac{\tilde X_{\mu i}-\frac1n\sum_{\tilde\mu=1}^n\tilde X_{\tilde\mu i}}
 {\sqrt{\frac1n\sum_{\tilde\mu=1}^n\tilde X_{\tilde\mu i}^2-\Big(\frac1n\sum_{\tilde\mu=1}^n\tilde X_{\tilde\mu i}\Big)^2}},\quad\forall i=1,\dots,d$$
@@ -641,12 +655,12 @@ PCA is unsupervised: there are no labels to validate on, so $k$ is chosen by a h
 
 
 % =====================================================================
-\section*{7. Inference, Statistical Physics \& Monte Carlo Sampling}
+\mlsection{7}{Inference, Statistical Physics \& Monte Carlo Sampling}
 
 \subsection*{7.1 Spin glass card game (SGCG)}
 $N$ people, each secretly dealt a card $+1$ or $-1$. The hidden ground truth is $S^*\in\{\pm1\}^N$, $S_i^*$ being the card of person $i$. We only observe a symmetric matrix $Y\in\mathbb R^{N\times N}$.
 
-\begin{defbox}{Def 7.1: The SGCG model}
+\begin{defbox}{def:7.1}{Def}{The SGCG model}
 $$Y_{ij}=\frac{1}{\sqrt N}\big(S_i^*S_j^*\big)+W_{ij},\qquad W_{ij}\sim\mathcal N(0,\Delta)$$
 Task: recover $S^*$ up to a global sign change, i.e.\ split the $N$ people into two groups of equal card sign, using only the noisy $Y$. This is an example of \textbf{clustering}.
 \end{defbox}
@@ -663,19 +677,19 @@ P_{\rm out}(Y|S)=\prod_{i\le j}\frac{1}{\sqrt{2\pi\Delta}}e^{-\frac{1}{2\Delta}\
 using $(S_iS_j)^2=1$ for all $S_i,S_j\in\{\pm1\}$.\\
 \textbf{Evidence.} $\tilde Z=P(Y)=\sum_{S_1,\dots,S_N}P_{\rm out}(Y|S)P_S(S)$; factoring out everything that does not depend on $S$ leaves $\tilde Z=(\text{const})\cdot Z$, with $Z$ the sum of the $S$-dependent terms over all configurations.
 
-\begin{defbox}{Result 7.2: Posterior of the SGCG}
+\begin{defbox}{res:7.2}{Result}{Posterior of the SGCG}
 $$\underbrace{P(S|Y)}_{\rm posterior}=\underbrace{\frac1Z}_{\rm evidence}\underbrace{\prod_{i=1}^N\big(\delta_{S_i,1}+\delta_{S_i,-1}\big)}_{\rm prior}\underbrace{\prod_{i<j}e^{\frac{1}{\Delta\sqrt N}S_iS_jY_{ij}}}_{\rm likelihood}$$
 \end{defbox}
 
 \subsubsection*{7.2.1 Connection to statistical physics}
 The posterior has the form of a \textbf{Boltzmann distribution}: $Z$ is the partition function, the noise variance $\Delta$ plays the role of the temperature, and the Hamiltonian is
 
-\begin{defbox}{Def 7.3: Hamiltonian of the SGCG}
+\begin{defbox}{def:7.3}{Def}{Hamiltonian of the SGCG}
 $$\mathscr H(S)=-\frac{1}{\sqrt N}\sum_{i<j}Y_{ij}S_iS_j$$
 This is an \textbf{Ising model}; since the interactions $Y_{ij}$ differ for every pair of spins, it is a \textbf{spin glass}.
 \end{defbox}
 
-\begin{defbox}{Def 7.4: Physics $\leftrightarrow$ inference dictionary}
+\begin{defbox}{def:7.4}{Def}{Physics $\leftrightarrow$ inference dictionary}
 \begin{tabular}{@{}ll@{}}
 \textbf{Statistical physics} & \textbf{Inference}\\
 Ising spins $S_i$ & prior $S_i$\\
@@ -688,16 +702,16 @@ Interactions $J_{ij}$ & observations $Y_{ij}$
 \end{defbox}
 
 \subsubsection*{7.2.2 Estimators}
-\begin{defbox}{Def 7.5: Maximum likelihood estimator}
+\begin{defbox}{def:7.5}{Def}{Maximum likelihood estimator}
 $S$ maximizing $P_{\rm out}(Y|S)$, i.e.\ minimizing the negative log-likelihood:
 \begin{gather*}
 \hat S^{\rm ML}=\arg\min_{S\in\mathbb R^N}\sum_{i\le j}\Big(\frac{S_iS_j}{\sqrt N}-Y_{ij}\Big)^2\\
 =\arg\min_{S\in\mathbb R^N}\sum_{i,j}\Big(\frac{S_iS_j}{\sqrt N}-Y_{ij}\Big)^2
 \end{gather*}
 \end{defbox}
-(The diagonal is constant w.r.t.\ $S$, and summing over all $i,j$ is the same as twice the sum over $i\le j$ minus the diagonal.) This is a rank-one approximation of $Y$ in Frobenius norm, so by Young--Eckart (Result 6.3) it is given by the leading singular vector: \textbf{the MLE is obtained by PCA of $Y$}, the final estimate being the sign of its elements. Drawback: it ignores the prior constraint $S_i=\pm1$, which can make it suboptimal.
+(The diagonal is constant w.r.t.\ $S$, and summing over all $i,j$ is the same as twice the sum over $i\le j$ minus the diagonal.) This is a rank-one approximation of $Y$ in Frobenius norm, so by Young--Eckart (Result~\ref{res:6.3}) it is given by the leading singular vector: \textbf{the MLE is obtained by PCA of $Y$}, the final estimate being the sign of its elements. Drawback: it ignores the prior constraint $S_i=\pm1$, which can make it suboptimal.
 
-\begin{defbox}{Def 7.6: Maximum a posteriori estimator}
+\begin{defbox}{def:7.6}{Def}{Maximum a posteriori estimator}
 Maximizes the full posterior, hence includes the constraint $S\in\{\pm1\}^N$; minimizing $-\log$ of the posterior is minimizing the Hamiltonian:
 $$\hat S^{\rm MAP}=\arg\min_{S\in\{\pm1\}^N}\ -\frac{1}{\sqrt N}\sum_{i<j}Y_{ij}S_iS_j$$
 \end{defbox}
@@ -707,7 +721,7 @@ The MAP estimator is the \textbf{ground state} (lowest energy configuration) of 
 Posterior averages cannot be computed directly for large $N$ (there are $2^N$ configurations), so we approximate. MCMC generates a sequence of configurations $(S^1,S^2,\dots)$ that are effectively random draws from the target distribution; any average (e.g.\ the local magnetization $m_i$) is then approximated by the average of that quantity over the collected samples.
 
 \subsubsection*{7.3.1 The Metropolis-Hastings algorithm for the SGCG}
-\begin{defbox}{Def 7.7: Metropolis-Hastings for the SGCG}
+\begin{defbox}{def:7.7}{Def}{Metropolis-Hastings for the SGCG}
 Given $Y$, $\Delta$ and $N$:
 \begin{enumerate}
   \item start from a random configuration $S\in\{\pm1\}^N$;
@@ -724,7 +738,7 @@ Physical reading: if the flipped state has lower energy we always flip; otherwis
 Only samples taken after the chain has stabilized are used: fix an equilibration time $T_{\rm eq}$ and keep samples with $t>T_{\rm eq}$; to get almost independent samples, keep one sample every $T_{\rm decorr}$ steps. The magnetizations computed from these samples give a Bayes optimal estimator. Determining $T_{\rm eq}$ and $T_{\rm decorr}$ is the practical difficulty: they can be exponential in $N$, though in practice often much smaller, and are found by trial and error.
 
 \subsubsection*{7.3.2 Mathematical foundations of MCMC}
-\begin{defbox}{Def 7.8: Markov chain}
+\begin{defbox}{def:7.8}{Def}{Markov chain}
 A sequence of random variables $(S^1,S^2,\dots)$ over a countable alphabet $\mathscr A$ with the \textbf{Markov property}: the probability of $S^{t+1}$ depends only on $S^t$, not on the earlier history. It is fully described by the initial distribution $P^0(S)$ and the transition matrix
 $$T(S'|S)=P(S^{t+1}=S'|S^t=S),$$
 which evolves the distribution as
@@ -732,19 +746,19 @@ $$P^{t+1}(S')=\sum_{S\in\mathscr A}T(S'|S)P^t(S)\quad\Longleftrightarrow\quad P^
 \end{defbox}
 Applying $T$ over and over is the \textbf{power iteration} algorithm for the leading eigenvector of $T$, so under some assumptions the chain converges to that eigenvector.
 
-\begin{defbox}{Def 7.9: Equilibrium (stationary) distribution}
+\begin{defbox}{def:7.9}{Def}{Equilibrium (stationary) distribution}
 $$P_{\rm eq}(S')=\sum_{S\in\mathscr A}T(S'|S)P_{\rm eq}(S)$$
 i.e.\ the distribution left unchanged by $T$.
 \end{defbox}
 If the chain is \emph{irreducible} (every state reachable from any other in some number of steps) and \emph{aperiodic} (no fixed return period), its distribution converges to $P_{\rm eq}$ as $t\to\infty$.
 
-\begin{defbox}{Def 7.10: Detailed balance condition}
+\begin{defbox}{def:7.10}{Def}{Detailed balance condition}
 $T$ satisfies detailed balance with respect to $\tilde P$ if
 $$\tilde P(S)\,T(S'|S)=\tilde P(S')\,T(S|S')$$
 \end{defbox}
 It is a widely used sufficient condition for convergence, and can also be used backwards: to build a transition matrix for a desired equilibrium distribution.
 
-\begin{defbox}{Def 7.11: General Metropolis-Hastings algorithm}
+\begin{defbox}{def:7.11}{Def}{General Metropolis-Hastings algorithm}
 Given the current configuration $S$ and a target $P_{\rm eq}$:
 \begin{enumerate}
   \item propose a ``test'' configuration $S'$;
@@ -757,10 +771,10 @@ Check of detailed balance: assume $P_{\rm eq}(S')>P_{\rm eq}(S)$, so $T(S'|S)=1$
 
 Reduction to the spin glass algorithm: taking the SGCG posterior as target,
 $$\frac{P_{\rm eq}(S')}{P_{\rm eq}(S)}=\exp\Big[\frac1\Delta\big(\mathscr H(S)-\mathscr H(S')\big)\Big]=\exp\Big[-\frac{2h_jS_j}{\Delta}\Big],$$
-which is exactly the flip probability of Def 7.7.
+which is exactly the flip probability of Def~\ref{def:7.7}.
 
 \subsubsection*{7.3.3 Gibbs sampling}
-\begin{defbox}{Def 7.12: Gibbs sampling (heat bath)}
+\begin{defbox}{def:7.12}{Def}{Gibbs sampling (heat bath)}
 MCMC algorithm for sampling a multivariate distribution when sampling the joint distribution is hard but sampling the \emph{conditional} distributions is practical. For $S\in\mathscr A^N$ ($\mathscr A$ discrete or continuous), each iteration:
 \begin{enumerate}
   \item select one component $k\in\{1,\dots,N\}$ at random;
@@ -769,7 +783,7 @@ MCMC algorithm for sampling a multivariate distribution when sampling the joint 
 \end{defbox}
 Unlike Metropolis-Hastings, Gibbs sampling draws the new value directly from the conditional distribution, completely forgetting the previous value of that variable. For a scalar variable with known conditional density, one computes the CDF, draws a number uniformly in $[0,1]$ and inverts the CDF --- much harder to do in high dimension. It is particularly useful in high-dimensional settings with continuous variables, common in machine learning.
 
-\begin{defbox}{Result 7.13: Gibbs conditional for the SGCG}
+\begin{defbox}{res:7.13}{Result}{Gibbs conditional for the SGCG}
 With the local field $h_k=\frac{1}{\sqrt N}\sum_{j\ne k}Y_{kj}S_j$, all terms not involving $S_k$ cancel between numerator and denominator:
 $$P\big(S_k|\{S_i\}_{i\ne k}\big)=\frac{e^{\frac1\Delta h_kS_k}}{e^{\frac1\Delta h_kS_k}+e^{-\frac1\Delta h_kS_k}}$$
 It can be proven that the Gibbs transition matrix satisfies the detailed balance condition, so the Markov chain it generates converges to the stationary distribution, which is the posterior of the SGCG.
@@ -778,7 +792,7 @@ It can be proven that the Gibbs transition matrix satisfies the detailed balance
 \subsubsection*{7.3.4 Simulated annealing}
 MCMC samples from a probability distribution, as needed for the Bayes-optimal estimator. To instead \emph{minimize} a loss function (the objective of the MAP estimator) we use simulated annealing, a generic optimization framework inspired by the annealing of metals.
 
-\begin{defbox}{Def 7.14: Simulated annealing}
+\begin{defbox}{def:7.14}{Def}{Simulated annealing}
 Turn the loss into a Boltzmann-like distribution
 $$P_\beta(S)=\frac1Ze^{-\beta\mathcal L(S)},$$
 where $\mathcal L(S)$ plays the role of the energy and $\beta$ is an inverse temperature. Draw samples with some MCMC algorithm at a given $\beta$, starting at very high temperature (small $\beta$; $\beta=0$ gives the uniform distribution) and gradually increasing $\beta$ towards infinity ($T\to0$).
@@ -788,7 +802,7 @@ As $\beta\to\infty$, $P_\beta$ becomes sharply peaked on the states $S^*$ that m
 \subsection*{7.4 Langevin sampling}
 Sampling method for distributions of \emph{continuous} random variables, based on Langevin dynamics.
 
-\begin{defbox}{Def 7.15: Langevin sampling}
+\begin{defbox}{def:7.15}{Def}{Langevin sampling}
 For $P(w)$, $w\in\mathbb R^d$, define the potential $U(w)=-\log P(w)+\text{const}$, so that $P(w)=\frac{e^{-U(w)}}{Z}$. The overdamped Langevin equation
 $$\frac{\dd w}{\dd t}=-\nabla_wU(w(t))+\sqrt2\,\xi(t),$$
 with $\xi(t)$ a standard Brownian motion, has stationary distribution exactly $P(w)=\frac{e^{-U(w)}}{Z}$ as $t\to\infty$. Discretized with step $\eta$:
@@ -803,7 +817,7 @@ Modified card game: only a fraction $\rho$ of the cards carry $\pm1$, the remain
 $$P_S(S_i)=\frac\rho2\big(\delta_{S_i,-1}+\delta_{S_i,+1}\big)+(1-\rho)\delta_{S_i,0}.$$
 The signal $S_iS_j$ is non-zero only when both spins are non-zero, and it is unclear how to estimate $\rho$ directly from the data. Bayesian inference gives a principled way: estimate the hyperparameter from its probability given the observed data.
 
-\begin{defbox}{Def 7.16: Evidence and free energy of a hyperparameter}
+\begin{defbox}{def:7.16}{Def}{Evidence and free energy of a hyperparameter}
 $$P(\rho|Y)=\frac{P(Y|\rho)P(\rho)}{P(Y)}=\frac{P(\rho)}{P(Y)}\underbrace{\sum_{\{S_i\}}P(Y|\{S_i\},\rho)P(\{S_i\}|\rho)}_{\text{evidence }Z(\rho)}$$
 \textbf{Free energy:} $f(\rho)=-\frac1N\log Z(\rho)$.
 \end{defbox}
@@ -812,30 +826,30 @@ $Z(\rho)$ is exponential in $N$ while $P(\rho)$ is of order $1$, so for large $N
 \subsubsection*{7.5.1 Expectation Maximization algorithm}
 Setting $\partial\log Z(\rho)/\partial\rho=0$, recognizing the posterior $P(S|Y)$ at fixed $\rho$ and the marginals $\mu(S_j)=\sum_{\{S_i\}_{i\ne j}}P(S|Y)$, and using $\mu(S_j{=}{+}1)+\mu(S_j{=}{-}1)+\mu(S_j{=}0)=1$, the stationarity condition becomes
 
-\begin{defbox}{Result 7.17: Fixed point for $\rho$}
+\begin{defbox}{res:7.17}{Result}{Fixed point for $\rho$}
 $$\rho=\frac1N\sum_{j=1}^N\big(\mu(S_j=1)+\mu(S_j=-1)\big)$$
 $\rho$ is the average of the marginals with $S_i=\pm1$, i.e.\ the expected fraction of spins different from $0$.
 \end{defbox}
 But the marginals themselves require $\rho$, so the condition is enforced iteratively:
 
-\begin{defbox}{Def 7.18: Expectation Maximization (EM)}
+\begin{defbox}{def:7.18}{Def}{Expectation Maximization (EM)}
 $$\rho^{t+1}=\frac1N\sum_{j=1}^N\Big(\mu\big(S_j=1|\rho^{(t)}\big)+\mu\big(S_j=-1|\rho^{(t)}\big)\Big)$$
 The marginals are obtained by running a Monte Carlo sampling with the current estimate $\rho^{(t)}$; iterate until convergence.
 \end{defbox}
 Caveat: the whole Bayesian framework assumes we know the correct generative model of the data. In practice the postulated model is never exactly right --- the fundamental bottleneck of all model-based inference methods.
 
 % =====================================================================
-\section*{8. Unsupervised learning: Clustering}
+\mlsection{8}{Unsupervised learning: Clustering}
 Goal: partition a set of unlabeled data points into distinct groups (clusters), so that points inside a cluster are more similar to each other than to points of other clusters. The spin glass card game is an example.
 
-\begin{defbox}{Def 8.1: Clustering setup}
+\begin{defbox}{def:8.1}{Def}{Clustering setup}
 Given $n$ samples in dimension $d$, $X\in\mathbb R^{n\times d}$, assign each point to one of $k$ clusters $\{C_1,\dots,C_k\}$ ($k$ is normally another hyperparameter; here it is fixed). One-hot encoding of the cluster labels $v_\mu\in\{0,1\}^k$ and cluster centers $u_a\in\mathbb R^d$:
 $$v_{\mu,a}=\begin{cases}1,&\text{if }\mu\in C_a\\0,&\text{otherwise}\end{cases}
 \qquad u_a=\frac{1}{|C_a|}\sum_{\mu\in C_a}X_\mu$$
 \end{defbox}
 
 \subsubsection*{8.0.1 $k$-Means algorithm}
-\begin{defbox}{Def 8.2: $k$-means loss}
+\begin{defbox}{def:8.2}{Def}{$k$-means loss}
 Measures, in Euclidean norm, how close the points of a cluster are to its center:
 \begin{gather*}
 \mathcal L(\{C_1,\dots,C_k\})=\sum_{a=1}^k\sum_{\mu\in C_a}\|X_\mu-u_a\|_2^2\\
@@ -843,7 +857,7 @@ Measures, in Euclidean norm, how close the points of a cluster are to its center
 \end{gather*}
 \end{defbox}
 
-\begin{defbox}{Def 8.3: $k$-means algorithm}
+\begin{defbox}{def:8.3}{Def}{$k$-means algorithm}
 \begin{enumerate}
   \item \textbf{Initialization:} randomly select $k$ data points of the dataset as initial cluster centers;
   \item \textbf{Assignment step:} assign each data point to the cluster whose center is nearest to it;
@@ -854,7 +868,7 @@ Measures, in Euclidean norm, how close the points of a cluster are to its center
 Convergence is not guaranteed in general, and when the algorithm converges the result is not necessarily the clustering that minimizes $\mathcal L$ --- that minimization is computationally hard. $k$-means is a simple heuristic that often works well. It also depends on the initialization: if one center is a data point and the others are very far from the data, every point joins the first cluster and the other clusters stay empty. Hence the importance of a good initialization.
 
 \subsubsection*{8.0.2 Probabilistic foundation: Gaussian Mixture Model}
-\begin{defbox}{Def 8.4: Gaussian Mixture Model (GMM)}
+\begin{defbox}{def:8.4}{Def}{Gaussian Mixture Model (GMM)}
 Fix ground truth centers $u_1^*,\dots,u_k^*\in\mathbb R^d$. The prior probability of sample $\mu$ to belong to cluster $a$ is
 $$P(v_\mu^*)=\sum_{a=1}^k\rho_a\delta(e_a-v_\mu^*),\qquad \rho_a\ge0,\ \sum_{a=1}^k\rho_a=1,$$
 with $\rho_a$ the probability to belong to cluster $a$ and $e_a$ the canonical basis vectors, so that $v_\mu^*$ is one-hot. For given $u$ and $v$, the data is generated with
@@ -872,10 +886,10 @@ Maximizing this likelihood is exactly minimizing the $k$-means loss. The MLE how
 
 
 % =====================================================================
-\section*{9. Features, Kernel methods}
+\mlsection{9}{Features, Kernel methods}
 
 \subsection*{9.1 Representer theorem}
-\begin{defbox}{Result 9.1: Representer theorem}
+\begin{defbox}{res:9.1}{Result}{Representer theorem}
 Consider the linear model learning $w\in\mathbb R^d$ from data $X\in\mathbb R^{n\times d}$, $y\in\mathbb R^n$ by minimizing a loss of the form
 $$\mathcal L(w)=\sum_{\mu=1}^n l\big(y_\mu,w^\top X_\mu\big)+\lambda\sum_{i=1}^d w_i^2.$$
 Then any minimizer of this loss can be written as
@@ -904,14 +918,14 @@ $\alpha$ is called the vector of \textbf{dual weights} (or dual coefficients), w
 \subsection*{9.2 Kernel method}
 The feature vectors $X_\mu$ never appear alone in this form --- only scalar products between them do.
 
-\begin{defbox}{Def 9.2: Gram matrix and kernelized loss}
+\begin{defbox}{def:9.2}{Def}{Gram matrix and kernelized loss}
 $$K_{\mu\nu}=\sum_{i=1}^dX_{\nu i}X_{\mu i}=X_\mu^\top X_\nu$$
 $$\mathcal L(\alpha)=\sum_{\mu=1}^n l\Big(y_\mu,\sum_{\nu=1}^n\alpha_\nu K_{\nu\mu}\Big)+\lambda\sum_{\nu,\mu}\alpha_\nu\alpha_\mu K_{\nu\mu}$$
 Prediction on a new sample: $\ \hat y_{\rm new}=\sum_{\nu=1}^n\alpha_\nu K_{\nu,\rm new}$.
 \end{defbox}
 $K_{\mu\nu}$ measures the \emph{similarity} between the samples $X_\mu$ and $X_\nu$, and the model sums the training labels with weights proportional to this similarity. Nothing forces that similarity to be the scalar product:
 
-\begin{defbox}{Def 9.3: Kernels and kernel regression}
+\begin{defbox}{def:9.3}{Def}{Kernels and kernel regression}
 \begin{itemize}
   \item Exponential kernel: $K(X_\nu,X_\mu)=e^{X_\nu^\top X_\mu}$
   \item Radial basis kernel: $K(X_\nu,X_\mu)=e^{-\|X_\nu-X_\mu\|^2}$
@@ -922,7 +936,7 @@ A model with a general kernel, not necessarily equal to the scalar product, is c
 \subsubsection*{9.2.1 Feature maps}
 Instead of changing the similarity measure, we can modify the data to create new, useful features. Transformations that make the examples of Figure 17 linearly separable: $\Phi(x_1,x_2)=x_1x_2$, and $\Phi(x_1,x_2)=(x_1^2,x_2^2)$. Polynomial regression is the same idea: from $x$ we built $\Phi(x)=(1,x,x^2,\dots,x^p)$.
 
-\begin{defbox}{Def 9.4: Feature map}
+\begin{defbox}{def:9.4}{Def}{Feature map}
 A function $\Phi(x):\mathbb R^d\to\mathbb R^p$ mapping the original features to new ones. Linear regression is then performed on the new features, $\hat y_\mu=w^\top\Phi(X_\mu)$, and the loss is written with the kernel
 $$K(X_\nu,X_\mu)=K\big(\Phi(X_\nu),\Phi(X_\mu)\big)=\sum_{a=1}^p\Phi_a(X_\nu)\Phi_a(X_\mu):$$
 $$\mathcal L(\alpha)=\sum_{\mu=1}^n l\Big(y_\mu,\sum_{\nu=1}^n\alpha_\nu K(X_\nu,X_\mu)\Big)+\lambda\sum_{\nu,\mu}\alpha_\nu\alpha_\mu K(X_\nu,X_\mu)$$
@@ -932,13 +946,13 @@ Two questions follow: can we always find a feature map that helps learn a desire
 \subsubsection*{9.2.2 Feature map expressivity}
 Supervised regression in $d=1$, with labels $y_\mu=f(x_\mu)$. If $f$ is ``reasonable'' it has a Taylor expansion $f(x)=\sum_{a=0}^\infty\alpha_ax^a$, so the ``infinite-dimensional'' feature map $\Phi(x)=(1,x,x^2,\dots,x^k,\dots)$ expresses the true label function.
 
-\begin{defbox}{Result 9.5: Infinite feature map, finite kernel ($d=1$)}
+\begin{defbox}{res:9.5}{Result}{Infinite feature map, finite kernel ($d=1$)}
 Assuming the data normalized so that $|X_\mu X_\nu|<1$, the geometric series gives
 $$K(X_\mu,X_\nu)=\sum_{p=0}^\infty X_\mu^pX_\nu^p=\frac{1}{1-X_\mu X_\nu}$$
 \end{defbox}
 The implicit infinite-dimensional representation of the data reduces to an easily computable kernel of two variables.
 
-\begin{defbox}{Result 9.6: Feature spaces for general $d$}
+\begin{defbox}{res:9.6}{Result}{Feature spaces for general $d$}
 Same kernel in dimension $d$, expanded with the multinomial formula:
 \begin{gather*}
 K(X_\mu,X_\nu)=\frac{1}{1-X_\mu^\top X_\nu}=\sum_{p=0}^\infty\big(X_\mu^\top X_\nu\big)^p\\
@@ -959,9 +973,9 @@ $$\Phi_{\beta_1,\dots,\beta_d}(X_\mu)=\sqrt{\frac{1}{\prod_{i=1}^d\beta_i!}}\sqr
 also called \textbf{radial basis function} (RBF).
 
 \subsubsection*{9.2.3 Informal introduction to Support Vector Machines}
-For binary classification, with enough arbitrary features the samples can always be separated, and there are then infinitely many separating hyperplanes. The hinge loss (Def 5.3) encourages a margin between the hyperplane and the sample points, which selects a better generalizing model.
+For binary classification, with enough arbitrary features the samples can always be separated, and there are then infinitely many separating hyperplanes. The hinge loss (Def~\ref{def:5.3}) encourages a margin between the hyperplane and the sample points, which selects a better generalizing model.
 
-\begin{defbox}{Def 9.7: Support Vector Machine (SVM)}
+\begin{defbox}{def:9.7}{Def}{Support Vector Machine (SVM)}
 Hinge loss + ``kernel trick'' (the representer theorem, switching from the parameters $w$ to the parameters $\alpha$). A very popular classical method, which performs non-linear classification.
 \end{defbox}
 The name comes from the fact that the optimal $\alpha_\nu$ are non-zero only for the training examples closest to the decision boundary --- those lying exactly at the margin distance from the hyperplane: the \emph{support vectors}.
@@ -977,12 +991,12 @@ The second drawback is computational: optimizing the loss requires storing the m
 
 
 % =====================================================================
-\section*{10. Introduction to Neural Networks}
+\mlsection{10}{Introduction to Neural Networks}
 
 \subsection*{10.1 Random features regression}
 Feature maps express a very wide class of functions, but are computationally infeasible for a large dataset size $n$. Random features mitigate this.
 
-\begin{defbox}{Def 10.1: Random features regression}
+\begin{defbox}{def:10.1}{Def}{Random features regression}
 Feature mapping with randomly drawn directions:
 $$\Phi_a(X)=\sigma\big(F_a^\top X\big),\qquad a=1,\dots,p,$$
 where $F_a\in\mathbb R^d$ are chosen at random (e.g.\ $F_{ai}\sim\mathcal N(0,1)$) and $\sigma$ is a non-linear function (e.g.\ $\tanh$ or $\mathrm{sign}$). For many popular kernels one can choose $\sigma$ and $P(F)$ such that
@@ -997,7 +1011,7 @@ and the loss is minimized with respect to $w$.
 $D$ must be large enough for the kernel approximation to be good, but as long as $D<n$ we save compute by doing linear regression on the random features instead of kernel regression on the original samples.
 
 \subsection*{10.2 Neural networks}
-\begin{defbox}{Def 10.2: Two-layer neural network}
+\begin{defbox}{def:10.2}{Def}{Two-layer neural network}
 One step away from random features regression: make the $F_a$ \emph{learnable} instead of sampling and fixing them.
 $$\hat y_{\rm new}=\hat\sigma\Big(\sum_{a=1}^pw_a\sigma\Big(\sum_{i=1}^dF_{ai}X_{{\rm new},i}\Big)\Big)$$
 where p the number of neurons and d the number of input features. $\sigma$ the hidden activation. $\hat\sigma$ the output function. 
@@ -1008,7 +1022,7 @@ where p the number of neurons and d the number of input features. $\sigma$ the h
 \end{defbox}
 $\hat\sigma$ can be the identity (regression) or another function (e.g.\ sigmoid for binary classification). The optimal parameters are still found with gradient descent, as long as the gradient of the loss can be computed.
 
-\begin{defbox}{Def 10.3: Terminology}
+\begin{defbox}{def:10.3}{Def}{Terminology}
 \textbf{Weights:} the learnable parameters $w$ and $F$.\\
 \textbf{Layer:} a collection of nodes (neurons) representing the transformation of the data coming from the previous layer (the input layer is the unmodified sample).\\
 \textbf{Depth $L$:} number of layers with learnable weights (here $L=2$, also called a 1 hidden layer network).\\
@@ -1019,7 +1033,7 @@ $\hat\sigma$ can be the identity (regression) or another function (e.g.\ sigmoid
 \end{defbox}
 Such networks are called \emph{fully-connected} or \emph{feed-forward}, because every neuron of a layer is connected to every neuron of the next one. A one-layer network is exactly linear regression.
 
-\begin{defbox}{Def 10.4: Activation functions}
+\begin{defbox}{def:10.4}{Def}{Activation functions}
 \begin{itemize}
   \item rectified linear unit (ReLU), the most common: $\sigma(h)=\max(0,h)$
   \item hyperbolic tangent: $\sigma(h)=\tanh(h)$
@@ -1032,7 +1046,7 @@ The non-linearity is what makes a deep network different from a (reparametrized)
 More general estimator, with biases $b$ in addition to the weights $w$ and $F$:
 $$f(X)=\sum_{a=1}^pw_a\sigma\Big(\sum_{i=1}^dF_{ai}X_i+b_a\Big)+b.$$
 
-\begin{defbox}{Result 10.5: Universal approximation theorem}
+\begin{defbox}{res:10.5}{Result}{Universal approximation theorem}
 Any continuous function $f^*:\mathbb R^d\to\mathbb R$ can be approximated by a two-layer neural network of the form above:
 $$\forall\epsilon>0\ \ \exists\,w,F,b\ :\quad \sup_{X\in\mathbb R^d}\|f(X)-f^*(X)\|<\epsilon,$$
 as long as the activation function $\sigma$ is not a polynomial and the width $p$ is large enough.
@@ -1042,12 +1056,12 @@ Neural networks are therefore expressive enough to represent almost any function
 \subsection*{10.4 Deep neural networks}
 In theory two layers are enough for any continuous function; in practice more layers are used, because empirically they give a smaller test error.
 
-\begin{defbox}{Def 10.6: Deep feed-forward network}
+\begin{defbox}{def:10.6}{Def}{Deep feed-forward network}
 \begin{gather*}
 f_W(X_\mu)=\phi^{(L)}\Big(\sum_{a_L=1}^{p_L}W^{(L)}_{a_L}\phi^{(L-1)}\Big(\cdots\\
 \cdots\phi^{(2)}\Big(\sum_{a_2=1}^{p_2}W^{(2)}_{a_3a_2}\phi^{(1)}\Big(\sum_{a_1=1}^{p_1}W^{(1)}_{a_2a_1}X_{\mu a_1}\Big)\Big)\Big)\Big)\\
 = \big( h^{(L)} \circ h^{(L-1)} \circ \cdots \circ h^{(l)} \circ \cdots \circ h^{(1)} \big)(X_\mu),\\
-h^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big), \quadz \in \mathbb{R}^{p_{l-1}}, \quad W^{(l)} \in \mathbb{R}^{p_l \times p_{l-1}} \\
+h^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big), \quad z \in \mathbb{R}^{p_{l-1}}, \quad W^{(l)} \in \mathbb{R}^{p_l \times p_{l-1}} \\
 h^{(l)}_a(z) = \phi^{(l)}\Big(\sum_{b=1}^{p_{l-1}} W^{(l)}_{ab}\, z_b \Big),
 \qquad a = 1, \dots, p_l
 \end{gather*}
@@ -1056,7 +1070,7 @@ with $W=(W^{(1)},\dots,W^{(L)})$ the trainable weights, $W^{(l)}\in\mathbb R^{p_
 The $W_s$ gives a weight between every neurons for consecutive layers
 
 \subsection*{10.5 Training neural networks}
-\begin{defbox}{Def 10.7: The four ingredients}
+\begin{defbox}{def:10.7}{Def}{The four ingredients}
 \textbf{Model:} a parametric function mapping data samples to labels.\\
 \textbf{Loss function:} quadratic loss $l(y,z)=(y-z)^2$ for regression; cross-entropy for multi-class classification,
 $$l(y,p)=-\sum_{a=1}^ky_a\ln(p_a),\qquad p_a=\frac{e^{z_a}}{\sum_{b=1}^ke^{z_b}},$$
@@ -1069,7 +1083,7 @@ $$A=\frac1n\sum_{\mu=1}^n\delta_{y_\mu,\hat y_\mu},\qquad \hat y_\mu=\arg\max_a\
 \end{defbox}
 Deep networks add hyperparameters compared to the earlier models: the number of layers $L$, the width $p_l$ and the activation $\phi^{(l)}$ of each layer, and the way each layer is initialized.
 
-\begin{defbox}{Def 10.8: Back-propagation algorithm}
+\begin{defbox}{def:10.8}{Def}{Back-propagation algorithm}
 \textbf{1. Initialization:} weights randomly initialized, usually from $\mathcal N(0,\sigma_{\rm init})$.\\
 \textbf{2. Forward pass:} for each sample of the batch, compute and save the pre- and post-activations of each layer, starting from $t^{(0)}_\mu=X_\mu$:
 $$h^{(l)}_{\mu a}=\sum_bW^{(l)}_{ab}t^{(l-1)}_{\mu b},\qquad t^{(l)}_{\mu a}=\phi^{(l)}\big(h^{(l)}_{\mu a}\big),$$
@@ -1085,7 +1099,7 @@ $$\frac{\partial l(y,f_W(X))}{\partial W^{(l)}_{ab}}=\delta^{(l)}_b\cdot t^{(l-1
 
 
 % =====================================================================
-\section*{11. Convolutional networks}
+\mlsection{11}{Convolutional networks}
 
 \subsection*{11.1 Motivation}
 In a fully-connected network all the weights of a layer are ``symmetric'': permuting the neurons together with their connections leaves the output unchanged. The local properties of the input are therefore ignored, so to use the same features humans use to recognize an object (e.g.\ pointy cat ears) we need some notion of \textbf{locality} in the network, so that it is not permutationally invariant.
@@ -1098,13 +1112,13 @@ Finally, training a fully-connected network is costly: a $100\times100$ image al
 \subsubsection*{11.2.1 Convolutional layer}
 A convolutional layer applies a convolution to its input: slide a small window (the \textbf{kernel} or \textbf{filter}) across the input and compute the dot product between the kernel values and the input at each position. This creates a \emph{feature map} representing the detected features (lines, angles, \dots).
 
-\begin{defbox}{Def 11.1: Convolutional layer in 1D}
+\begin{defbox}{def:11.1}{Def}{Convolutional layer in 1D}
 Input in $\mathbb R^I$, filter in $\mathbb R^F$. Take a sliding window of size $F$ and slide it across the input, shifting the \emph{receptive field} by $S$ positions at each step ($S$ = \textbf{stride}). At each step the dot product between the filter and the receptive field is stored as one element of the output vector. One can also add $P_{\rm start}$ and $P_{\rm end}$ zeroes on each side of the input (\textbf{zero-padding}), so that each item of the input appears at every position of the receptive field and the filter ``sees'' the input end-to-end. Output dimension:
 $$O=\frac{I-F+P_{\rm start}+P_{\rm end}}{S}$$
 \end{defbox}
 Applying the kernel to all patches keeps track of the \emph{locality} in the data. The filter weights do not depend on which receptive field is taken: this is \textbf{weight sharing}, and it induces the \emph{shift invariance} of the layer. A convolutional layer is a special case of a fully-connected layer with a special structure in the weights; that structure also reduces the number of learned parameters, making learning more efficient.
 
-\begin{defbox}{Def 11.2: Convolutional layer in 2D}
+\begin{defbox}{def:11.2}{Def}{Convolutional layer in 2D}
 The input image is a matrix in $\mathbb R^{I\times I}$, or a set of $C$ matrices for $C$ color channels ($C=3$ on screen). The filter is a tensor in $\mathbb R^{H\times W\times C}$ and the sliding window moves along both dimensions; the values in the receptive field are multiplied by those of the filter, summed, and stored in the output matrix:
 $$h^k_{ij}=\sum_{c=1}^{C_{\rm in}}\sum_{m=i}^{i+F_h-1}\sum_{n=j}^{j+F_w-1}W^k_{c,mn}t^c_{mn}$$
 with $t^c_{mn}$ the input element at position $(m,n)$ in channel $c$, $h^k_{ij}$ the output at $(i,j)$ in channel $k$, and $W^k\in\mathbb R^{C_{\rm in}\times F_h\times F_w}$ the filter creating the output channel $k$.
@@ -1112,7 +1126,7 @@ with $t^c_{mn}$ the input element at position $(m,n)$ in channel $c$, $h^k_{ij}$
 Several filters applied to the same image create several output channels.
 
 \subsubsection*{11.2.2 Pooling layer}
-\begin{defbox}{Def 11.3: Pooling layer}
+\begin{defbox}{def:11.3}{Def}{Pooling layer}
 A down-sampling operation that summarizes the nearby inputs and helps make the network \emph{shift invariant}: the input is divided into equal size patches and the pooling operation is applied to each patch. The most popular are \textbf{max pooling} and \textbf{average pooling}, taking respectively the maximum and the average over each patch.
 \end{defbox}
 With several channels, pooling is performed separately for each channel.
@@ -1124,23 +1138,23 @@ In a CNN the first hidden layers typically alternate convolutions and pooling, w
 
 \textbf{AlexNet}, proposed in 2012, became a catalyst for the rapid development of deep learning. It classified ImageNet images, of higher resolution and colored ($224\times224$ pixels, 3 channels) and representing 1000 different classes. Architecture: conv.\ $11\times11$ $+4$ stride ($54\times54\times96$), ReLU; max pool $3\times3$ $+2$ stride ($26\times26\times96$); conv.\ $5\times5$ $+2$ pad ($26\times26\times256$), ReLU; max pool $3\times3$ $+2$ ($12\times12\times256$); three conv.\ $3\times3$ $+1$ pad ($12\times12\times384$, $384$, $256$), ReLU; max pool $3\times3$ $+2$ ($5\times5\times256$); flatten; two dense 4096 (ReLU, dropout $p=0.5$); dense 1000 $\to$ 1 of 1000 classes.
 
-Deeper models then did even better on ImageNet, but as the number of layers grows we meet the \textbf{vanishing gradient} problem: when the derivatives with respect to each layer's input are small in absolute value, multiplying them through the chain rule gives a gradient extremely close to zero, and gradient descent can no longer update the weights. An important advance came in 2015 with ResNet and its 152 layers, which partially overcame the problem with \textbf{residual connections} (Def 12.8).
+Deeper models then did even better on ImageNet, but as the number of layers grows we meet the \textbf{vanishing gradient} problem: when the derivatives with respect to each layer's input are small in absolute value, multiplying them through the chain rule gives a gradient extremely close to zero, and gradient descent can no longer update the weights. An important advance came in 2015 with ResNet and its 152 layers, which partially overcame the problem with \textbf{residual connections} (Def~\ref{def:12.8}).
 
 % =====================================================================
-\section*{12. Transformers}
+\mlsection{12}{Transformers}
 Large language models (ChatGPT, DeepSeek, Claude, \dots) and some recent computer vision models are based on the transformer architecture, introduced in ``Attention is all you need'' (Vaswani, Shazeer, Parmar \emph{et al.}).
 
 So far the input sample was treated as a single object modified as a whole in each layer: a vector in $\mathbb R^d$ transformed into $\mathbb R^{p_l}$ by a fully-connected layer, or a grid $\mathbb R^{C\times H\times W}$ in a convolutional one. But it is sometimes useful to split the sample into \emph{parts}: a sentence consists of words, each with its own meaning, plus the meaning added by their combination. Converting the input (a block of text, a whole image) into a sequence of parts called \textbf{tokens} is \emph{tokenization}.
 
 \subsection*{12.1 Dot-product self-attention layer}
-\begin{defbox}{Def 12.1: Attention layer}
+\begin{defbox}{def:12.1}{Def}{Attention layer}
 Input $X^\mu\in\mathbb R^{T\times d}$, where $T$ is the length of the sequence of tokens (e.g.\ the number of words in the sentence), called the \textbf{context length}; the vector $X_a^\mu\in\mathbb R^d$ is the \textbf{embedding} of the token at position $a$. The output of the layer is
 $$t^{\mu,(l+1)}_{ai}=\sum_{b=1}^TA^{(l)}_{ab}\big(t^{\mu,(l)}\big)\sum_{j=1}^dt^{\mu,(l)}_{bj}V^{(l)}_{ji}$$
 with $V^{(l)}\in\mathbb R^{d\times d'}$ the \textbf{value matrix} and $A^{(l)}\in\mathbb R^{T\times T}$ the \textbf{attention matrix}.
 \end{defbox}
 The layer takes the embeddings of each token, projects them into a new $d'$-dimensional space with the value matrix, and then ``mixes'' these projections according to the weights of the attention matrix. The attention matrix represents the attention the model should pay to each token when constructing the output embeddings: if the attention score between $a$ and $b$ is large, the projection of $t_b$ is added to the next embedding $t_a$ with a large weight.
 
-\begin{defbox}{Def 12.2: Softmax dot-product attention}
+\begin{defbox}{def:12.2}{Def}{Softmax dot-product attention}
 $$A_{ab}=\frac{\exp\big\{\frac{1}{\sqrt r}\sum_{k=1}^r\big(\sum_{j=1}^dt_{aj}Q_{jk}\big)\big(\sum_{j=1}^dt_{bj}K_{jk}\big)\big\}}
 {\sum_{c=1}^T\exp\big\{\frac{1}{\sqrt r}\sum_{k=1}^r\big(\sum_{j=1}^dt_{aj}Q_{jk}\big)\big(\sum_{j=1}^dt_{cj}K_{jk}\big)\big\}}$$
 with $Q$ the \textbf{query} matrix and $K$ the \textbf{key} matrix, both in $\mathbb R^{d\times r}$. Concisely:
@@ -1149,7 +1163,7 @@ $$A=\mathrm{softmax}\Big(\frac{1}{\sqrt r}(tQ)(tK)^\top\Big)$$
 Step by step: for each position $a$ build the query and key representations $Q^\top t_a$ and $K^\top t_a$; for each token $a$, take its query projection and compute the dot product with the key projections of all tokens, giving the scores for $b=1,\dots,T$; normalize the scores with the softmax, which focuses the attention on the tokens whose key projection has a larger dot product with the query projection of the current token.
 
 \subsubsection*{12.1.1 Multi-head attention}
-\begin{defbox}{Def 12.3: Multi-head attention}
+\begin{defbox}{def:12.3}{Def}{Multi-head attention}
 Transformer layers usually use more than one head of attention. The output of each head $\gamma$ is
 $$t^{\mu,(l+1),\gamma}_{ai}=\sum_{b=1}^LA^{\mu,(l),\gamma}_{ab}\sum_{j=1}^dt^{\mu,(l)}_{bj}V^{(l),\gamma}_{ji}$$
 and the outputs of the different heads are concatenated:
@@ -1171,7 +1185,7 @@ The first step of training a transformer is to pre-process the data: separate it
 
 \textbf{Text.} Using each word as a token gives a very large vocabulary, says nothing about words never encountered in training, and loses information in languages (e.g.\ German) where words are concatenated into new ones. Using each letter as a token increases the sequence length and slows the computation. The most common approach is an algorithm extracting the most commonly encountered sequences of characters as tokens: popular words are a single token, rarer words are split into several, e.g.\ ``I am learning'' $\to$ ``I'', ``am'', ``learn'', ``ing''. In modern architectures the number of tokens is usually $d_{\rm token}\sim5\times10^4$.
 
-\begin{defbox}{Def 12.4: Token embeddings}
+\begin{defbox}{def:12.4}{Def}{Token embeddings}
 Apply one-hot encoding to the sequence of tokens to get vectors $R_a\in\mathbb R^{d_{\rm token}}$, with $R_{aj}=1$ if the token at position $a$ is the $j$-th token of the dictionary and $0$ otherwise. Then apply a trainable linear map $W\in\mathbb R^{d\times d_{\rm token}}$ (with $d\ll d_{\rm token}$) to these vectors:
 $$X_{ai}=\sum_{j=1}^VW_{ij}R_{aj}+b_i$$
 \end{defbox}
@@ -1179,7 +1193,7 @@ $$X_{ai}=\sum_{j=1}^VW_{ij}R_{aj}+b_i$$
 \subsubsection*{12.2.1 Positional encoding}
 The architecture described so far is invariant to the permutation of the tokens. In natural language and computer vision the position carries meaning (``The dog chases the cat'' vs.\ ``The cat chases the dog''), so positional information must be added.
 
-\begin{defbox}{Def 12.5: Positional encoding (PE)}
+\begin{defbox}{def:12.5}{Def}{Positional encoding (PE)}
 Add the embedding of the position to the token embedding:
 $$t^{\mu,(0)}_{ai}=X^\mu_{ai}+P_{ai},$$
 where $P_a\in\mathbb R^d$ encodes the position of the token and does not depend on the sample itself. Options:
@@ -1195,13 +1209,13 @@ The sinusoidal form is motivated by the fact that the product $P_a^\top P_b$ dep
 \subsection*{12.3 Vanishing and exploding gradients}
 A problem general to any deep network, coming from stacking many layers. For a fully-connected network the error in the backward pass is defined recursively:
 
-\begin{defbox}{Def 12.6: Vanishing and exploding gradients}
+\begin{defbox}{def:12.6}{Def}{Vanishing and exploding gradients}
 $$e_{a_{l-1}}=\big(\phi^{(l-1)}\big)'\big(h^{\mu,(l-1)}_{a_{l-1}}\big)\sum_{a_l=1}^{p_l}W^{(l)}_{a_la_{l-1}}e^{\mu,(l)}_{a_l}$$
 If the values of $e_{a_l}$ for all layers are larger than 1, the gradient \textbf{explodes}: the error grows exponentially fast with the number of layers. If they are all smaller than 1, the gradient \textbf{vanishes}: the error goes to 0 exponentially fast with the number of layers.
 \end{defbox}
 
 \subsubsection*{12.3.1 Layer normalization}
-\begin{defbox}{Def 12.7: Layer normalization}
+\begin{defbox}{def:12.7}{Def}{Layer normalization}
 Data-adaptive rescaling of the activations, to fix the exploding gradient problem:
 $$\mu^{\mu,(l)}=\frac{1}{p_l}\sum_{a_l=1}^{p_l}t^{\mu,(l)}_{a_l},\qquad
 \sigma^2=\frac{1}{p_l}\sum_{a_l=1}^{p_l}\big(t^{\mu,(l)}_{a_l}-\mu\big)^2$$
@@ -1210,7 +1224,7 @@ $$t^{\mu,(l)}_{a_l}\leftarrow\frac{t^{\mu,(l)}_{a_l}-\mu}{\sigma}$$
 This guarantees that the input of the layers always has the same mean and variance, which stops the outputs of the layers from blowing up and helps the stability of the network when it receives an outlier sample as input.
 
 \subsubsection*{12.3.2 Residual connection}
-\begin{defbox}{Def 12.8: Residual connection}
+\begin{defbox}{def:12.8}{Def}{Residual connection}
 To fix the vanishing gradient problem: take the output of some hidden layer $l_{\rm start}$ and add it to the output of the sub-network going from $l_{\rm start}+1$ to $l_{\rm end}$, before passing it to the next layer:
 $$x\ \longmapsto\ x+F(x)$$
 \end{defbox}
@@ -1221,7 +1235,7 @@ Transformers are trained on \textbf{next token prediction}, a \emph{self-supervi
 
 To train the model, take the tokenized sequence, remove the last token and give it to the model as input. Then take the output embedding of the last token and use it to solve a classification problem: predict the ``class'' of the hidden token. For that, apply an \textbf{unembedding} layer (usually the transpose of the embedding matrix), which gives a vector in $\mathbb R^{d_{\rm token}}$, and apply a softmax to it to get the probability that the hidden token equals each token of the dictionary. The model is then trained with cross-entropy, as a supervised classification problem.
 
-\begin{defbox}{Def 12.9: GPT-2 architecture}
+\begin{defbox}{def:12.9}{Def}{GPT-2 architecture}
 \begin{itemize}
   \item learned token embeddings ($d_{\rm token}=50$k vocabulary size, $d=768$);
   \item absolute learned positional encoding;
@@ -1237,19 +1251,19 @@ To train the model, take the tokenized sequence, remove the last token and give 
 \end{defbox}
 
 % =====================================================================
-\section*{14. Unsupervised Learning: Generative models}
+\mlsection{14}{Unsupervised Learning: Generative models}
 
 \subsection*{14.1 Auto-encoders}
 \subsubsection*{14.1.1 Another view of PCA}
 \emph{Self-supervised learning} uses parts of the input sample itself, or some data augmentation, as a label. By creating a supervised task out of unlabeled data, we can train a deep network to learn meaningful representations without human-provided annotations. PCA is an example: by the Young--Eckart theorem, the matrices of the $p$ first singular vectors are the solution of
 
-\begin{defbox}{Def 14.1: PCA as a self-supervised task}
+\begin{defbox}{def:14.1}{Def}{PCA as a self-supervised task}
 $$\min_W\Big[\mathcal L(W)=\frac1n\sum_{\mu=1}^n\sum_{i=1}^d\Big(X_{\mu i}-\sum_{a=1}^pw^{(2)}_{ia}\sum_jw^{(1)}_{aj}X_{\mu j}\Big)^2\Big]$$
 \end{defbox}
 The same task is exactly the training of a single hidden layer neural network with \emph{linear} activation, hidden layer of width $p$ and output dimension equal to the input dimension, which reconstructs its input: given the sample $X_\mu$, predict $X_\mu$, by minimizing the square loss.
 
 \subsubsection*{14.1.2 Deep auto-encoders}
-\begin{defbox}{Def 14.2: Auto-encoder}
+\begin{defbox}{def:14.2}{Def}{Auto-encoder}
 Generalization of the above with non-linear activations and several hidden layers. The network has a symmetric structure: the \textbf{Encoder} takes the high-dimensional input and maps it through one or more hidden layers to a low-dimensional central layer, the \textbf{bottleneck}; the \textbf{Decoder} takes that low-dimensional representation and reconstructs the original high-dimensional input. It is trained to minimize the difference between input and reconstruction:
 $$\mathcal L(W)=\sum_{\mu=1}^nl\big(X_{\mu i};f_W(X_\mu)\big)=\sum_{\mu=1}^n\sum_{i=1}^d\big(X_{\mu i}-[f_W(X_\mu)]_i\big)^2$$
 where the input data $X_\mu$ play the role of the labels and $f_W(X_\mu)$ is the output of a multi-layer network.
@@ -1262,7 +1276,7 @@ The architecture has a dual utility:
 Auto-encoders can also remove noise from an image or a signal: training with the corrupted images as inputs and the original images as labels gives a model that reconstructs the original data, and can then denoise new samples.
 
 \subsection*{14.4 Autoregressive models}
-\begin{defbox}{Def 14.3: Autoregressive model}
+\begin{defbox}{def:14.3}{Def}{Autoregressive model}
 A model is \emph{autoregressive} when it uses a sequence of values to predict the next element of that sequence (the weather from the previous week, the next word from the previous words). The data is augmented with \textbf{causal masking}: from a sample $X_{\mu,i}$, $i=1,\dots,T$,
 $$\tilde X^{(t)}_\mu=(X_{\mu,1},\dots,X_{\mu,t-1},0,\dots,0),$$
 and we predict $\hat X_{\mu,t}=f_W(\tilde X^{(t)}_\mu)$, with the loss
@@ -1276,7 +1290,7 @@ $$\mathcal L(W)=\frac1n\sum_{\mu=1}^n\sum_{t=1}^T\Big(X_{\mu,t}-\sum_{a=1}^pw^{(
 Two differences: in the autoregressive model the sum over $t$ runs over \emph{different samples}, while in the auto-encoder it runs over the components of one input sample; and $p$ is not required to be smaller than $T$, because an autoregressive model cannot ``cheat'' by using the identity to perfectly reconstruct its input.
 
 \subsubsection*{14.4.1 How to generate sequences}
-\begin{defbox}{Def 14.4: Generation with an autoregressive model}
+\begin{defbox}{def:14.4}{Def}{Generation with an autoregressive model}
 Postulate the conditional probability of the next token,
 $$P_w(X_t|X_{<t})=\frac1Ze^{-l\left(X_t,\,f_W(\tilde X^{(t)})\right)},$$
 so that the probability of the full sequence is the product of these conditionals,
@@ -1295,7 +1309,7 @@ Diffusion & add noise & remove the noise & sequentially denoise from pure noise
 \end{tabular}
 \end{center}
 
-\begin{defbox}{Def 14.5: Diffusion model}
+\begin{defbox}{def:14.5}{Def}{Diffusion model}
 Augment the sample $X_\mu\in\mathbb R^d$ with noise, $\tilde X_\mu=X_\mu+\Delta\epsilon$ with $\epsilon\sim\mathcal N(0,I_d)$, and train the network to restore the original sample:
 $$\mathcal L(W)=\mathbb E_\epsilon\frac1n\sum_{\mu=1}^n\sum_{i=1}^d\big(X_{\mu i}-[f_W(\tilde X_\mu)]_i\big)^2$$
 \end{defbox}
@@ -1306,7 +1320,7 @@ Take a sample $X_0\sim P_0$ from the target distribution at time 0 and a random 
 $$y(t)=\alpha(t)X_0+\beta(t)Z,$$
 with $\alpha(0)=\beta(1)=1$ and $\alpha(1)=\beta(0)=0$ (e.g.\ $\alpha=1-t$, $\beta=t$). If the target distribution is unknown but $\mathbb E(X_0|X_t)$ is known, this process can be reversed from $t=1$ to $t=0$.
 
-\begin{defbox}{Def 14.6: Diffusion reverse process}
+\begin{defbox}{def:14.6}{Def}{Diffusion reverse process}
 Require $\alpha(t),\beta(t):[0,1]\to\mathbb R$, $\delta>0$. Start from $X_{t=1}=Z\sim\mathcal N(0,I_d)$, $l\leftarrow1$, $t\leftarrow1$, and repeat until $t>0$ fails:
 \begin{gather*}
 \hat X_0\leftarrow\mathbb E(X_0|X_t)=f_W(X_t)\\
@@ -1318,7 +1332,7 @@ $$\mathcal L(W)=\mathbb E_{t\sim{\rm Unif}[0,1]}\mathbb E_Z\frac1n\sum_{\mu=1}^n
 \end{defbox}
 
 \subsubsection*{14.5.2 The differential equation}
-\begin{defbox}{Result 14.7: Where the update comes from}
+\begin{defbox}{res:14.7}{Result}{Where the update comes from}
 The forward process can be written as
 $$\rho(y,t)=\mathbb E_{X_0,Z}\,\delta\big(y-(\alpha(t)X_0+\beta(t)Z)\big),$$
 and $\rho$ satisfies the PDE
@@ -1328,10 +1342,10 @@ $$b(y,t)=\frac{\dot\beta}{\beta}y(t)+\Big(\dot\alpha-\frac{\dot\beta}{\beta}\alp
 \end{defbox}
 Knowing $b(y,t)$, the solution of $\frac{\dd\tilde y}{\dd t}=b(y,t)$ with the initial condition $\tilde y_{t=1}\sim\mathcal N(0,I_d)$ has the same distribution as $y(t)$, so $\tilde y(0)$ is a sample from the target distribution. Discretizing,
 $$\tilde y_{t-\delta}=\tilde y_t-\delta\,b(\tilde y_t,t),$$
-which gives exactly the update of Def 14.6. The hardest part to estimate is the expected value $\mathbb E(X_0|y(t))$, and this is what the neural network is used for.
+which gives exactly the update of Def~\ref{def:14.6}. The hardest part to estimate is the expected value $\mathbb E(X_0|y(t))$, and this is what the neural network is used for.
 
 \subsection*{14.6 Generative adversarial networks}
-\begin{defbox}{Def 14.8: Generative Adversarial Network (GAN)}
+\begin{defbox}{def:14.8}{Def}{Generative Adversarial Network (GAN)}
 Two networks play against each other: a \textbf{discriminator} distinguishing generated samples from real data, and a \textbf{generator} producing artificial data such that the discriminator cannot tell it from the true data.\\
 \textbf{Generator:} $f_G$ with weights $W_G$ takes a random input $Z\in\mathbb R^d$ and generates
 $$\tilde X=f_G(W_G,Z).$$
