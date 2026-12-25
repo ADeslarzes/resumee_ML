@@ -1049,7 +1049,6 @@ The non-linearity is what makes a deep network different from a (reparametrized)
 \subsection*{10.3 Universal approximation theorem}
 More general estimator, with biases $b$ in addition to the weights $w$ and $F$:
 $$f(X)=\sum_{a=1}^pw_a\sigma\Big(\sum_{i=1}^dF_{ai}X_i+b_a\Big)+b.$$
-
 \begin{defbox}{res:10.5}{Result}{Universal approximation theorem}
 Any continuous function $f^*:\mathbb R^d\to\mathbb R$ can be approximated by a two-layer neural network of the form above:
 $$\forall\epsilon>0\ \ \exists\,w,F,b\ :\quad \sup_{X\in\mathbb R^d}\|f(X)-f^*(X)\|<\epsilon,$$
@@ -1065,11 +1064,9 @@ In theory two layers are enough for any continuous function; in practice more la
 f_W(X_\mu)=\phi^{(L)}\Big(\sum_{a_L=1}^{p_L}W^{(L)}_{a_L}\phi^{(L-1)}\Big(\cdots\\
 \cdots\phi^{(2)}\Big(\sum_{a_2=1}^{p_2}W^{(2)}_{a_3a_2}\phi^{(1)}\Big(\sum_{a_1=1}^{p_1}W^{(1)}_{a_2a_1}X_{\mu a_1}\Big)\Big)\Big)\Big)\\
 = \big( h^{(L)} \circ h^{(L-1)} \circ \cdots \circ h^{(l)} \circ \cdots \circ h^{(1)} \big)(X_\mu),\\
-h^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big), \quad z \in \mathbb{R}^{p_{l-1}}, \quad W^{(l)} \in \mathbb{R}^{p_l \times p_{l-1}} \\
-h^{(l)}_a(z) = \phi^{(l)}\Big(\sum_{b=1}^{p_{l-1}} W^{(l)}_{ab}\, z_b \Big),
-\qquad a = 1, \dots, p_l
+h^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big), \quad z \in \mathbb{R}^{p_l}, \quad W^{(l)} \in \mathbb{R}^{p_{l+1} \times p_l}
 \end{gather*}
-with $W=(W^{(1)},\dots,W^{(L)})$ the trainable weights, $W^{(l)}\in\mathbb R^{p_{l+1}\times p_l}$, $p_1=d$, $p_{L+1}=1$, and $\phi^{(l)}$ the activation function of layer $l$.
+with $W=(W^{(1)},\dots,W^{(L)})$ the trainable weights, $p_1=d$, $p_{L+1}=1$, and $\phi^{(l)}$ the activation function of layer $l$.
 \end{defbox}
 The $W_s$ gives a weight between every neurons for consecutive layers
 
@@ -1090,7 +1087,7 @@ Deep networks add hyperparameters compared to the earlier models: the number of 
 \begin{defbox}{def:10.8}{Def}{Back-propagation algorithm}
 \textbf{1. Initialization:} weights randomly initialized, usually from $\mathcal N(0,\sigma_{\rm init})$.\\
 \textbf{2. Forward pass:} for each sample of the batch, compute and save the pre- and post-activations of each layer, starting from $t^{(0)}_\mu=X_\mu$:
-$$h^{(l)}_{\mu a}=\sum_bW^{(l)}_{ab}t^{(l-1)}_{\mu b},\qquad t^{(l)}_{\mu a}=\phi^{(l)}\big(h^{(l)}_{\mu a}\big),$$
+$$h^{(l)}_{\mu a}=\sum_bW^{(l)}_{ab}t^{(l-1)}_{\mu b}\Rightarrow t^{(l)}_{\mu a}=\phi^{(l)}\big(h^{(l)}_{\mu a}\big),$$
 until the final $t^{(L)}_\mu=f_W(X_\mu)$.\\
 \textbf{3. Backward pass:} compute the gradients with the chain rule, starting from the last layer,
 $$\delta^{(L)}_a=\frac{\partial l(y,t^{(L)})}{\partial t^{(L)}}\big(\phi^{(L)}\big)'\big(h^{(L)}_a\big),$$
