@@ -1087,7 +1087,7 @@ Deep networks add hyperparameters compared to the earlier models: the number of 
 \begin{defbox}{def:10.8}{Def}{Back-propagation algorithm}
 \textbf{1. Initialization:} weights randomly initialized, usually from $\mathcal N(0,\sigma_{\rm init})$.\\
 \textbf{2. Forward pass:} for each sample of the batch, compute and save the pre- and post-activations of each layer, starting from $t^{(0)}_\mu=X_\mu$:
-$$h^{(l)}_{\mu a}=\sum_bW^{(l)}_{ab}t^{(l-1)}_{\mu b}\Rightarrow t^{(l)}_{\mu a}=\phi^{(l)}\big(h^{(l)}_{\mu a}\big),$$
+$ 3) $
 until the final $t^{(L)}_\mu=f_W(X_\mu)$.\\
 \textbf{3. Backward pass:} compute the gradients with the chain rule, starting from the last layer,
 $$\delta^{(L)}_a=\frac{\partial l(y,t^{(L)})}{\partial t^{(L)}}\big(\phi^{(L)}\big)'\big(h^{(L)}_a\big),$$
