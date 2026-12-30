@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.10)  17 DEC 2026 09:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.12.10)  30 DEC 2026 13:38
 entering extended mode
  %&-line parsing enabled.
 **main.tex
@@ -1342,185 +1342,190 @@ cate ignored
 <to be read again> 
                    \relax 
 l.939 \begin{defbox}{def:9.4}{Def}{Feature map}
-                                               pdfTeX warning (ext4): destinati
-on with the same identifier (name{defn.5}) has been already used, duplicate ign
-ored
+                                               
+<separable.png, id=200, 1258.7025pt x 1034.86626pt>
+File: separable.png Graphic file (type png)
+<use separable.png>
+Package pdftex.def Info: separable.png  used on input line 947.
+(pdftex.def)             Requested size: 236.20856pt x 194.19485pt.
+pdfTeX warning (ext4): destination with the same identifier (name{defn.5}) has 
+been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.949 ...inite feature map, finite kernel ($d=1$)}
+l.953 ...inite feature map, finite kernel ($d=1$)}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.6}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.955 ...}{Result}{Feature spaces for general $d$}
+l.959 ...}{Result}{Feature spaces for general $d$}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.7}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.978 ...f:9.7}{Def}{Support Vector Machine (SVM)}
+l.982 ...f:9.7}{Def}{Support Vector Machine (SVM)}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.1}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.999 ...ef:10.1}{Def}{Random features regression}
-                                                   [11]pdfTeX warning (ext4): d
-estination with the same identifier (name{defn.2}) has been already used, dupli
-cate ignored
+l.1003 ...f:10.1}{Def}{Random features regression}
+                                                   [11 <./separable.png>]pdfTeX
+ warning (ext4): destination with the same identifier (name{defn.2}) has been a
+lready used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1014 ...def:10.2}{Def}{Two-layer neural network}
+l.1018 ...def:10.2}{Def}{Two-layer neural network}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.3}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1025 \begin{defbox}{def:10.3}{Def}{Terminology}
+l.1029 \begin{defbox}{def:10.3}{Def}{Terminology}
                                                  pdfTeX warning (ext4): destina
 tion with the same identifier (name{defn.4}) has been already used, duplicate i
 gnored
 <to be read again> 
                    \relax 
-l.1036 ...ox}{def:10.4}{Def}{Activation functions}
+l.1040 ...ox}{def:10.4}{Def}{Activation functions}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.5}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1049 ...Result}{Universal approximation theorem}
+l.1052 ...Result}{Universal approximation theorem}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.6}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1059 ...ef:10.6}{Def}{Deep feed-forward network}
+l.1062 ...ef:10.6}{Def}{Deep feed-forward network}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.7}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1073 ...ox}{def:10.7}{Def}{The four ingredients}
+l.1075 ...ox}{def:10.7}{Def}{The four ingredients}
                                                    [12]pdfTeX warning (ext4): d
 estination with the same identifier (name{defn.8}) has been already used, dupli
 cate ignored
 <to be read again> 
                    \relax 
-l.1086 ...f:10.8}{Def}{Back-propagation algorithm}
+l.1088 ...f:10.8}{Def}{Back-propagation algorithm}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.1}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1115 ...ef:11.1}{Def}{Convolutional layer in 1D}
+l.1117 ...ef:11.1}{Def}{Convolutional layer in 1D}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.2}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1121 ...ef:11.2}{Def}{Convolutional layer in 2D}
+l.1123 ...ef:11.2}{Def}{Convolutional layer in 2D}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.3}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1129 ...in{defbox}{def:11.3}{Def}{Pooling layer}
+l.1131 ...in{defbox}{def:11.3}{Def}{Pooling layer}
                                                    [13]pdfTeX warning (ext4): d
 estination with the same identifier (name{defn.1}) has been already used, dupli
 cate ignored
 <to be read again> 
                    \relax 
-l.1150 ...{defbox}{def:12.1}{Def}{Attention layer}
+l.1152 ...{defbox}{def:12.1}{Def}{Attention layer}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.2}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1157 ...2.2}{Def}{Softmax dot-product attention}
+l.1159 ...2.2}{Def}{Softmax dot-product attention}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.3}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1166 ...ox}{def:12.3}{Def}{Multi-head attention}
+l.1168 ...ox}{def:12.3}{Def}{Multi-head attention}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.4}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1188 ...defbox}{def:12.4}{Def}{Token embeddings}
+l.1190 ...defbox}{def:12.4}{Def}{Token embeddings}
                                                    [14]pdfTeX warning (ext4): d
 estination with the same identifier (name{defn.5}) has been already used, dupli
 cate ignored
 <to be read again> 
                    \relax 
-l.1196 ...def:12.5}{Def}{Positional encoding (PE)}
+l.1198 ...def:12.5}{Def}{Positional encoding (PE)}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.6}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1212 ...{Def}{Vanishing and exploding gradients}
+l.1214 ...{Def}{Vanishing and exploding gradients}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.7}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1218 ...box}{def:12.7}{Def}{Layer normalization}
+l.1220 ...box}{def:12.7}{Def}{Layer normalization}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.8}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1227 ...box}{def:12.8}{Def}{Residual connection}
+l.1229 ...box}{def:12.8}{Def}{Residual connection}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.9}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1238 ...fbox}{def:12.9}{Def}{GPT-2 architecture}
+l.1240 ...fbox}{def:12.9}{Def}{GPT-2 architecture}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.1}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1260 ...4.1}{Def}{PCA as a self-supervised task}
+l.1262 ...4.1}{Def}{PCA as a self-supervised task}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.2}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1266 \begin{defbox}{def:14.2}{Def}{Auto-encoder}
+l.1268 \begin{defbox}{def:14.2}{Def}{Auto-encoder}
                                                    [15]pdfTeX warning (ext4): d
 estination with the same identifier (name{defn.3}) has been already used, dupli
 cate ignored
 <to be read again> 
                    \relax 
-l.1279 ...ox}{def:14.3}{Def}{Autoregressive model}
+l.1281 ...ox}{def:14.3}{Def}{Autoregressive model}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.4}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1293 ...Generation with an autoregressive model}
+l.1295 ...Generation with an autoregressive model}
                                                   
-Underfull \hbox (badness 10000) in paragraph at lines 1306--1306
+Underfull \hbox (badness 10000) in paragraph at lines 1308--1308
 []\OT1/cmr/bx/n/9 Data
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1307--1308
+Underfull \hbox (badness 10000) in paragraph at lines 1309--1310
 []\OT1/cmr/m/n/9 sequentially un-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1308--1308
+Underfull \hbox (badness 10000) in paragraph at lines 1310--1310
 []\OT1/cmr/m/n/9 add
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1308--1309
+Underfull \hbox (badness 10000) in paragraph at lines 1310--1311
 []\OT1/cmr/m/n/9 sequentially de-
  []
 
@@ -1528,34 +1533,34 @@ pdfTeX warning (ext4): destination with the same identifier (name{defn.5}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.1312 ...{defbox}{def:14.5}{Def}{Diffusion model}
+l.1314 ...{defbox}{def:14.5}{Def}{Diffusion model}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.6}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1323 ...ef:14.6}{Def}{Diffusion reverse process}
+l.1325 ...ef:14.6}{Def}{Diffusion reverse process}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.7}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1335 ....7}{Result}{Where the update comes from}
+l.1337 ....7}{Result}{Where the update comes from}
                                                   pdfTeX warning (ext4): destin
 ation with the same identifier (name{defn.8}) has been already used, duplicate 
 ignored
 <to be read again> 
                    \relax 
-l.1348 ...f}{Generative Adversarial Network (GAN)}
+l.1350 ...f}{Generative Adversarial Network (GAN)}
                                                    [16] [17] (./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 29308 strings out of 480247
- 585634 string characters out of 5896150
+ 29315 strings out of 480247
+ 585756 string characters out of 5896150
  954288 words of memory out of 5000000
- 46634 multiletter control sequences out of 15000+600000
+ 46640 multiletter control sequences out of 15000+600000
  476790 words of font info for 59 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  109i,14n,115p,728b,1021s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1578,10 +1583,10 @@ cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
 /msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/
 msbm7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/rsfs/rsfs5.pfb>
-Output written on main.pdf (17 pages, 700030 bytes).
+Output written on main.pdf (17 pages, 971177 bytes).
 PDF statistics:
- 381 PDF objects out of 1000 (max. 8388607)
- 290 compressed objects within 3 object streams
+ 384 PDF objects out of 1000 (max. 8388607)
+ 291 compressed objects within 3 object streams
  138 named destinations out of 1000 (max. 500000)
- 172 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 177 words of extra memory for PDF output out of 10000 (max. 10000000)
 

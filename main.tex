@@ -1063,12 +1063,13 @@ In theory two layers are enough for any continuous function; in practice more la
 \begin{gather*}
 f_W(X_\mu)=\phi^{(L)}\Big(\sum_{a_L=1}^{p_L}W^{(L)}_{a_L}\phi^{(L-1)}\Big(\cdots\\
 \cdots\phi^{(2)}\Big(\sum_{a_2=1}^{p_2}W^{(2)}_{a_3a_2}\phi^{(1)}\Big(\sum_{a_1=1}^{p_1}W^{(1)}_{a_2a_1}X_{\mu a_1}\Big)\Big)\Big)\Big)\\
-= \big( h^{(L)} \circ h^{(L-1)} \circ \cdots \circ h^{(l)} \circ \cdots \circ h^{(1)} \big)(X_\mu),\\
-h^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big), \quad z \in \mathbb{R}^{p_l}, \quad W^{(l)} \in \mathbb{R}^{p_{l+1} \times p_l}
+= \big( g^{(L)} \circ g^{(L-1)} \circ \cdots \circ g^{(l)} \circ \cdots \circ g^{(1)} \big)(X_\mu),\\
+g^{(l)}(z) = \phi^{(l)}\big( W^{(l)} z \big),\quad t^{(l)} = g^{(l)}\big(t^{(l-1)}\big),\\
+z \in \mathbb{R}^{p_l}, \quad W^{(l)} \in \mathbb{R}^{p_{l+1} \times p_l}
 \end{gather*}
-with $W=(W^{(1)},\dots,W^{(L)})$ the trainable weights, $p_1=d$, $p_{L+1}=1$, and $\phi^{(l)}$ the activation function of layer $l$.
+with $W=(W^{(1)},\dots,W^{(L)})$ the trainable weights, $p_1=d$, $p_{L+1}=1$, $\phi^{(l)}$ the activation function of layer $l$, and $t^{(0)}=X_\mu$. Here $g^{(l)}$ is the \emph{map} of layer $l$; its output is the post-activation $t^{(l)}$, the pre-activation being $h^{(l)}=W^{(l)}t^{(l-1)}$ (Def~\ref{def:10.3}).
 \end{defbox}
-The $W_s$ gives a weight between every neurons for consecutive layers
+The $W$'s give a weight between every pair of neurons of two consecutive layers.
 
 \subsection*{10.5 Training neural networks}
 \begin{defbox}{def:10.7}{Def}{The four ingredients}
